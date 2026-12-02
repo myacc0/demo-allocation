@@ -18,7 +18,7 @@ docker compose -f compose.stand.yaml up --build -d
 ```
 
 Поднимаются два контейнера: база данных и приложение. Первая сборка занимает 5–10 минут, запуск — около
-минуты. Затем откройте <http://localhost:8080>. Вход: `admin` / `admin`.
+минуты. Затем откройте <http://localhost:8083>. Вход: `admin` / `admin`.
 
 Лог приложения: `docker compose -f compose.stand.yaml logs -f app`.
 
