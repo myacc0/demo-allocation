@@ -4,6 +4,7 @@ import io.jmix.core.DataManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -11,6 +12,8 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import uz.kapitalbank.allocation.entity.AllocObject;
 import uz.kapitalbank.allocation.entity.FillMode;
 import uz.kapitalbank.allocation.entity.ObjectGroup;
+import uz.kapitalbank.allocation.integration.DataSourceCatalog;
+import uz.kapitalbank.allocation.integration.SqlQuery;
 import uz.kapitalbank.allocation.integration.SqlQueryException;
 import uz.kapitalbank.allocation.integration.SqlQueryResult;
 import uz.kapitalbank.allocation.integration.SqlQueryRunner;
@@ -24,6 +27,8 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @SpringBootTest
@@ -74,6 +79,16 @@ class ObjectGroupLoaderTest {
         assertThat(result.updated()).isZero();
         assertThat(result.errors()).isEqualTo(2);
         assertThat(objectsByCode()).containsOnlyKeys("A", "B", "C");
+    }
+
+    @Test
+    void loadQueryRunsInStarRocks() {
+        loader.preview(group, "select 2");
+
+        ArgumentCaptor<SqlQuery> query = ArgumentCaptor.forClass(SqlQuery.class);
+        verify(sqlQueryRunner, atLeastOnce()).run(query.capture());
+        assertThat(query.getValue().dataSourceCode()).isEqualTo(DataSourceCatalog.STARROCKS_SOURCE);
+        assertThat(query.getValue().sql()).isEqualTo("select 2");
     }
 
     @Test

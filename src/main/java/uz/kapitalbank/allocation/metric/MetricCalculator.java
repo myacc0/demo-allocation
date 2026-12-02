@@ -46,7 +46,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Calculates metric values for a period: runs the metric query in the data source or evaluates its formula.
+ * Calculates metric values for a period: runs the metric query in the StarRocks DWH or evaluates its formula.
  */
 @Service
 public class MetricCalculator {
@@ -163,7 +163,7 @@ public class MetricCalculator {
         Map<String, Object> parameters = new HashMap<>();
         parameters.put(PERIOD_START, periodStart);
         parameters.put("period_end", periodEnd);
-        SqlQueryResult result = sqlQueryRunner.run(new SqlQuery(DataSourceCatalog.DEFAULT_SOURCE,
+        SqlQueryResult result = sqlQueryRunner.run(new SqlQuery(DataSourceCatalog.STARROCKS_SOURCE,
                 metric.getValueSql(), parameters, timeout, 0));
         requireColumns(result, grain);
 

@@ -8,12 +8,13 @@ import java.util.List;
 public interface DataSourceCatalog {
 
     /**
-     * Stub DWH in the application database, used by metric queries.
+     * Stub DWH in the application database: the {@code dwh_stub} schema with the demo tables.
+     * No query of the application uses it.
      */
     String DEFAULT_SOURCE = "dwh_stub";
 
     /**
-     * StarRocks DWH, used by the load queries of automatic object groups.
+     * StarRocks DWH, used by the load queries of automatic object groups and by metric queries.
      */
     String STARROCKS_SOURCE = "starrocks";
 

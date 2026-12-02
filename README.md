@@ -26,6 +26,10 @@ docker compose -f compose.stand.yaml up --build -d
 
 ## Как проверить, что всё работает
 
+> Запросы групп и метрик выполняются в StarRocks (см. «Запросы к StarRocks»). Демо-запросы читают таблицы
+> `dwh_stub`, которых в StarRocks нет, поэтому сценарий ниже пройдёт, только когда они будут переписаны
+> под таблицы StarRocks.
+
 1. «Справочники → Группы объектов». По очереди выберите группы `ATM_DN`, `ATM_NCR`, `FA`, `IA` и нажмите
    «Загрузить объекты».
    Без этого шага объекты загрузятся сами по расписанию, в 06:00.
@@ -66,17 +70,32 @@ docker compose -f compose.stand.yaml down -v    # остановить и уда
 Переменные StarRocks можно задать при запуске, например
 `STARROCKS_DATASOURCE_URL='jdbc:mysql://dwh-host:9030/dwh?useSSL=false&serverTimezone=UTC' docker compose -f compose.stand.yaml up -d`.
 
-## Загрузка объектов из StarRocks
+## Запросы к StarRocks
 
-Запрос загрузки авто-группы объектов («Справочники → Группы объектов», способ заполнения «Авто») выполняется
-в StarRocks, диалект MySQL. Разрешён один оператор `SELECT` или `WITH ... SELECT`. Обязательные колонки:
-`object_code`, `object_name`. Необязательные: `object_short_name`, `start_date`, `end_date`, `description`.
+В StarRocks (диалект MySQL) выполняются запрос загрузки авто-группы объектов («Справочники → Группы объектов»,
+способ заполнения «Авто») и запрос значений метрики («Метрики → Настройка метрик», способ расчёта «Скрипт»).
+Разрешён один оператор `SELECT` или `WITH ... SELECT`.
 
-Пример: `SELECT id AS object_code, name AS object_name FROM department`.
+Группа объектов. Обязательные колонки: `object_code`, `object_name`. Необязательные: `object_short_name`,
+`start_date`, `end_date`, `description`. Пример:
+`SELECT id AS object_code, name AS object_name FROM department`.
 
-Запросы метрик по-прежнему выполняются в схеме-заглушке `dwh_stub`. Запросы демо-групп `ATM_DN`, `ATM_NCR`,
-`FA`, `IA` читают таблицы `dwh_stub`, которых в StarRocks нет: пока их не переписать под таблицы StarRocks,
-загрузка этих групп завершится ошибкой.
+Метрика. Параметры `:period_start` и `:period_end` — границы периода расчёта. Колонки зависят от
+гранулярности: `period_start` и `val` всегда, плюс `object_code` (объект), `linked_object_code` (связь),
+`subject_code` (субъект). Пример:
+
+```sql
+SELECT CAST(date_trunc('month', order_date) AS date) AS period_start, SUM(total_sum) AS val
+FROM orders
+WHERE order_date >= :period_start AND order_date < DATE_ADD(:period_end, INTERVAL 1 DAY)
+GROUP BY 1
+```
+
+Если колонка — `DATETIME`, условие `BETWEEN :period_start AND :period_end` теряет последний день периода
+после полуночи: используйте `< DATE_ADD(:period_end, INTERVAL 1 DAY)`, как в примере.
+
+Демо-группы `ATM_DN`, `ATM_NCR`, `FA`, `IA` и демо-метрики читают таблицы `dwh_stub`, которых в StarRocks нет:
+пока их не переписать под таблицы StarRocks, загрузка и расчёт по ним завершатся ошибкой.
 
 Стенд рассчитан на PostgreSQL из `compose.stand.yaml`. Если подключаете свою базу — нужна версия 16 и
 учётная запись с правом создавать схемы и роли.
