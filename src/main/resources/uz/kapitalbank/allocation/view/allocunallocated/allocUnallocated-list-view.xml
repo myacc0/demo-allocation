@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://AllocUnallocatedListView.title"
+      focusComponent="allocUnallocatedsDataGrid">
+    <data>
+        <collection id="allocUnallocatedsDc"
+                    class="uz.kapitalbank.allocation.entity.AllocUnallocated">
+            <fetchPlan extends="_base">
+                <property name="model" fetchPlan="_instance_name"/>
+                <property name="fromObject" fetchPlan="_instance_name"/>
+                <property name="run" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="allocUnallocatedsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from AllocUnallocated e order by e.periodStart desc, e.stepNo]]>
+                    <condition>
+                        <c:jpql>
+                            <c:where>e.run.id = :runId</c:where>
+                        </c:jpql>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="allocUnallocatedsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="alloc-actions-panel" wrap="true" width="100%">
+            <startSlot>
+                <button id="refreshButton" action="allocUnallocatedsDataGrid.refreshAction"/>
+                <button id="excelExportButton" action="allocUnallocatedsDataGrid.excelExportAction"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="allocUnallocatedsDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="allocUnallocatedsDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  columnReorderingAllowed="true"
+                  dataContainer="allocUnallocatedsDc">
+            <actions>
+                <action id="refreshAction" type="list_refresh"/>
+                <action id="excelExportAction" type="grdexp_excelExport"/>
+            </actions>
+            <columns resizable="true">
+                <column property="model"/>
+                <column property="periodStart"/>
+                <column property="stepNo"/>
+                <column property="fromType"/>
+                <column property="fromObject"/>
+                <column property="fromSubjectCode"/>
+                <column property="amountSource"/>
+                <column property="amountAllocated"/>
+                <column property="amountRest"/>
+                <column property="reason"/>
+                <column property="run"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

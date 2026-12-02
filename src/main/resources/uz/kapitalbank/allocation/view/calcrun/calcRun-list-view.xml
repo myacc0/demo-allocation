@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://CalcRunListView.title"
+      focusComponent="calcRunsDataGrid">
+    <data>
+        <collection id="calcRunsDc"
+                    class="uz.kapitalbank.allocation.entity.CalcRun">
+            <fetchPlan extends="_base">
+                <property name="objectGroup" fetchPlan="_instance_name"/>
+                <property name="metric" fetchPlan="_instance_name"/>
+                <property name="model" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="calcRunsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from CalcRun e order by e.queuedAt desc]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="calcRunsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="alloc-actions-panel" wrap="true" width="100%">
+            <startSlot>
+                <button id="readButton" action="calcRunsDataGrid.readAction"/>
+                <button id="refreshButton" action="calcRunsDataGrid.refreshAction"/>
+                <button id="excelExportButton" action="calcRunsDataGrid.excelExportAction"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="calcRunsDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="calcRunsDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  columnReorderingAllowed="true"
+                  dataContainer="calcRunsDc">
+            <actions>
+                <action id="readAction" type="list_read"/>
+                <action id="refreshAction" type="list_refresh"/>
+                <action id="excelExportAction" type="grdexp_excelExport"/>
+            </actions>
+            <columns resizable="true">
+                <column property="sysCode"/>
+                <column property="runKind"/>
+                <column property="test"/>
+                <column property="objectGroup"/>
+                <column property="metric"/>
+                <column property="model"/>
+                <column property="periodStart"/>
+                <column property="status"/>
+                <column property="triggerType"/>
+                <column property="startedBy"/>
+                <column property="queuedAt"/>
+                <column property="startedAt"/>
+                <column property="finishedAt"/>
+                <column property="rowsTotal"/>
+                <column property="rowsNew"/>
+                <column property="rowsUpdated"/>
+                <column property="rowsClosed"/>
+                <column property="rowsError"/>
+            </columns>
+        </dataGrid>
+    </layout>
+</view>

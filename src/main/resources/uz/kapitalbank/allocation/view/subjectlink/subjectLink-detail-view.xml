@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://SubjectLinkDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="subjectLinkDc"
+                  class="uz.kapitalbank.allocation.entity.SubjectLink">
+            <fetchPlan extends="_base">
+                <property name="role" fetchPlan="_instance_name"/>
+                <property name="toObject" fetchPlan="_instance_name"/>
+                <property name="toGroup" fetchPlan="_instance_name"/>
+                <property name="weightMetric" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="subjectLinkDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <comboBox id="subjectTypeField" property="subjectType"/>
+            <comboBox id="subjectCodeField" property="subjectCode"/>
+            <textField id="subjectNameField" property="subjectName" readOnly="true"/>
+            <entityComboBox id="roleField" property="role">
+                <actions>
+                    <action id="roleFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.SubjectRole"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from SubjectRole e where e.roleName like :searchString escape '\' order by e.roleName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <radioButtonGroup id="toLevelField" label="msg://toLevel"/>
+            <entityComboBox id="toObjectField" property="toObject">
+                <actions>
+                    <action id="toObjectFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.AllocObject"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from AllocObject e where e.objectName like :searchString escape '\' order by e.objectName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <entityComboBox id="toGroupField" property="toGroup">
+                <actions>
+                    <action id="toGroupFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.ObjectGroup"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from ObjectGroup e where e.groupName like :searchString escape '\' order by e.groupName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <comboBox id="weightModeField" property="weightMode"/>
+            <bigDecimalField id="weightPctField" property="weightPct"/>
+            <entityComboBox id="weightMetricField" property="weightMetric">
+                <actions>
+                    <action id="weightMetricFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.Metric"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from Metric e where e.active = true and e.metricName like :searchString escape '\' order by e.metricName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <datePicker id="startDateField" property="startDate"/>
+            <datePicker id="endDateField" property="endDate"/>
+            <textArea id="descriptionField" property="description" height="6em"/>
+        </formLayout>
+        <span id="donorControlHint"/>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

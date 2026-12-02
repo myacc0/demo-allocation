@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        logicalFilePath="uz/kapitalbank/allocation/liquibase/changelog/020-alloc-model.xml">
+
+    <changeSet id="1" author="allocation">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM INFORMATION_SCHEMA.SCHEMATA WHERE UPPER(SCHEMA_NAME) = 'ALLOC'</sqlCheck>
+        </preConditions>
+        <sql>CREATE SCHEMA alloc</sql>
+    </changeSet>
+    <changeSet id="2" author="allocation">
+        <createTable schemaName="alloc" tableName="LINK_TYPE">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_LINK_TYPE" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="CODE" type="varchar(30)"><constraints nullable="false"/></column>
+            <column name="NAME" type="varchar(128)"><constraints nullable="false"/></column>
+            <column name="HAS_WEIGHT" type="boolean"><constraints nullable="false"/></column>
+            <column name="DESCRIPTION" type="varchar(512)"></column>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="allocation">
+        <createTable schemaName="alloc" tableName="SUBJECT_ROLE">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_SUBJECT_ROLE" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="PARENT_ID" type="${uuid.type}"></column>
+            <column name="ROLE_CODE" type="varchar(50)"><constraints nullable="false"/></column>
+            <column name="ROLE_NAME" type="varchar(128)"><constraints nullable="false"/></column>
+            <column name="SHORT_NAME" type="varchar(30)"></column>
+            <column name="IS_ALLOCATION" type="boolean"><constraints nullable="false"/></column>
+            <column name="DESCRIPTION" type="varchar(512)"></column>
+            <column name="START_DATE" type="date"><constraints nullable="false"/></column>
+            <column name="END_DATE" type="date"></column>
+            <column name="CREATED_BY" type="varchar(100)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(100)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="4" author="allocation">
+        <createTable schemaName="alloc" tableName="OBJECT_GROUP">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_OBJECT_GROUP" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="SYS_CODE" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="PARENT_ID" type="${uuid.type}"></column>
+            <column name="GROUP_CODE" type="varchar(50)"><constraints nullable="false"/></column>
+            <column name="GROUP_NAME" type="varchar(128)"><constraints nullable="false"/></column>
+            <column name="SHORT_NAME" type="varchar(30)"></column>
+            <column name="FILL_MODE" type="varchar(12)"><constraints nullable="false"/></column>
+            <column name="LOAD_SQL" type="clob"></column>
+            <column name="SCHEDULE_CRON" type="varchar(64)"></column>
+            <column name="DOMAIN_CODE" type="varchar(50)"></column>
+            <column name="DATA_PRODUCT_CODE" type="varchar(50)"></column>
+            <column name="OWNER_DEPT_CODE" type="varchar(50)"></column>
+            <column name="SORT_ORDER" type="int"><constraints nullable="false"/></column>
+            <column name="DESCRIPTION" type="varchar(512)"></column>
+            <column name="START_DATE" type="date"><constraints nullable="false"/></column>
+            <column name="END_DATE" type="date"></column>
+            <column name="LAST_SYNC_AT" type="timestamp"></column>
+            <column name="LAST_SYNC_STATUS" type="varchar(16)"></column>
+            <column name="CREATED_BY" type="varchar(100)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(100)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="5" author="allocation">
+        <createTable schemaName="alloc" tableName="ALLOC_OBJECT">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_OBJECT" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="SYS_CODE" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="GROUP_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="OBJECT_CODE" type="varchar(100)"><constraints nullable="false"/></column>
+            <column name="OBJECT_NAME" type="varchar(256)"><constraints nullable="false"/></column>
+            <column name="SHORT_NAME" type="varchar(64)"></column>
+            <column name="DESCRIPTION" type="varchar(512)"></column>
+            <column name="START_DATE" type="date"><constraints nullable="false"/></column>
+            <column name="END_DATE" type="date"></column>
+            <column name="CREATED_BY" type="varchar(100)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(100)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="6" author="allocation">
+        <createTable schemaName="alloc" tableName="OBJECT_LINK">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_OBJECT_LINK" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="SYS_CODE" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="LINK_TYPE_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="FROM_OBJECT_ID" type="${uuid.type}"></column>
+            <column name="FROM_GROUP_ID" type="${uuid.type}"></column>
+            <column name="TO_OBJECT_ID" type="${uuid.type}"></column>
+            <column name="TO_GROUP_ID" type="${uuid.type}"></column>
+            <column name="WEIGHT_MODE" type="varchar(12)"><constraints nullable="false"/></column>
+            <column name="WEIGHT_PCT" type="numeric(9, 4)"></column>
+            <column name="DESCRIPTION" type="varchar(512)"></column>
+            <column name="START_DATE" type="date"><constraints nullable="false"/></column>
+            <column name="END_DATE" type="date"></column>
+            <column name="CREATED_BY" type="varchar(100)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(100)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="7" author="allocation">
+        <createTable schemaName="alloc" tableName="SUBJECT_LINK">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_SUBJECT_LINK" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="SYS_CODE" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="SUBJECT_TYPE" type="varchar(12)"><constraints nullable="false"/></column>
+            <column name="SUBJECT_CODE" type="varchar(50)"><constraints nullable="false"/></column>
+            <column name="SUBJECT_NAME" type="varchar(256)"></column>
+            <column name="ROLE_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="TO_OBJECT_ID" type="${uuid.type}"></column>
+            <column name="TO_GROUP_ID" type="${uuid.type}"></column>
+            <column name="WEIGHT_MODE" type="varchar(12)"><constraints nullable="false"/></column>
+            <column name="WEIGHT_PCT" type="numeric(9, 4)"></column>
+            <column name="DESCRIPTION" type="varchar(512)"></column>
+            <column name="START_DATE" type="date"><constraints nullable="false"/></column>
+            <column name="END_DATE" type="date"></column>
+            <column name="CREATED_BY" type="varchar(100)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(100)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="8" author="allocation">
+        <createIndex indexName="IDX_LINK_TYPE_CODE" schemaName="alloc" tableName="LINK_TYPE" unique="true"><column name="CODE"/></createIndex>
+        <createIndex indexName="IDX_SUBJECT_ROLE_PARENT_ID" schemaName="alloc" tableName="SUBJECT_ROLE"><column name="PARENT_ID"/></createIndex>
+        <createIndex indexName="IDX_SUBJECT_ROLE_CODE" schemaName="alloc" tableName="SUBJECT_ROLE" unique="true"><column name="ROLE_CODE"/></createIndex>
+        <createIndex indexName="IDX_OBJECT_GROUP_PARENT_ID" schemaName="alloc" tableName="OBJECT_GROUP"><column name="PARENT_ID"/></createIndex>
+        <createIndex indexName="IDX_OBJECT_GROUP_SYS_CODE" schemaName="alloc" tableName="OBJECT_GROUP" unique="true"><column name="SYS_CODE"/></createIndex>
+        <createIndex indexName="IDX_OBJECT_GROUP_CODE" schemaName="alloc" tableName="OBJECT_GROUP" unique="true"><column name="GROUP_CODE"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_OBJECT_GROUP_ID" schemaName="alloc" tableName="ALLOC_OBJECT"><column name="GROUP_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_OBJECT_SYS_CODE" schemaName="alloc" tableName="ALLOC_OBJECT" unique="true"><column name="SYS_CODE"/></createIndex>
+        <addUniqueConstraint schemaName="alloc" tableName="ALLOC_OBJECT" columnNames="GROUP_ID, OBJECT_CODE" constraintName="UK_ALLOC_OBJECT_GROUP_CODE"/>
+        <createIndex indexName="IDX_OBJECT_LINK_LINK_TYPE_ID" schemaName="alloc" tableName="OBJECT_LINK"><column name="LINK_TYPE_ID"/></createIndex>
+        <createIndex indexName="IDX_OBJECT_LINK_FROM_OBJECT_ID" schemaName="alloc" tableName="OBJECT_LINK"><column name="FROM_OBJECT_ID"/></createIndex>
+        <createIndex indexName="IDX_OBJECT_LINK_FROM_GROUP_ID" schemaName="alloc" tableName="OBJECT_LINK"><column name="FROM_GROUP_ID"/></createIndex>
+        <createIndex indexName="IDX_OBJECT_LINK_TO_OBJECT_ID" schemaName="alloc" tableName="OBJECT_LINK"><column name="TO_OBJECT_ID"/></createIndex>
+        <createIndex indexName="IDX_OBJECT_LINK_TO_GROUP_ID" schemaName="alloc" tableName="OBJECT_LINK"><column name="TO_GROUP_ID"/></createIndex>
+        <createIndex indexName="IDX_OBJECT_LINK_SYS_CODE" schemaName="alloc" tableName="OBJECT_LINK" unique="true"><column name="SYS_CODE"/></createIndex>
+        <createIndex indexName="IDX_SUBJECT_LINK_ROLE_ID" schemaName="alloc" tableName="SUBJECT_LINK"><column name="ROLE_ID"/></createIndex>
+        <createIndex indexName="IDX_SUBJECT_LINK_SUBJECT_CODE" schemaName="alloc" tableName="SUBJECT_LINK"><column name="SUBJECT_CODE"/></createIndex>
+        <createIndex indexName="IDX_SUBJECT_LINK_TO_OBJECT_ID" schemaName="alloc" tableName="SUBJECT_LINK"><column name="TO_OBJECT_ID"/></createIndex>
+        <createIndex indexName="IDX_SUBJECT_LINK_TO_GROUP_ID" schemaName="alloc" tableName="SUBJECT_LINK"><column name="TO_GROUP_ID"/></createIndex>
+        <createIndex indexName="IDX_SUBJECT_LINK_SYS_CODE" schemaName="alloc" tableName="SUBJECT_LINK" unique="true"><column name="SYS_CODE"/></createIndex>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="SUBJECT_ROLE" baseColumnNames="PARENT_ID" constraintName="FK_SUBJECT_ROLE_PARENT_ID" referencedTableSchemaName="alloc" referencedTableName="SUBJECT_ROLE" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="OBJECT_GROUP" baseColumnNames="PARENT_ID" constraintName="FK_OBJECT_GROUP_PARENT_ID" referencedTableSchemaName="alloc" referencedTableName="OBJECT_GROUP" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_OBJECT" baseColumnNames="GROUP_ID" constraintName="FK_ALLOC_OBJECT_GROUP_ID" referencedTableSchemaName="alloc" referencedTableName="OBJECT_GROUP" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="OBJECT_LINK" baseColumnNames="LINK_TYPE_ID" constraintName="FK_OBJECT_LINK_LINK_TYPE_ID" referencedTableSchemaName="alloc" referencedTableName="LINK_TYPE" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="OBJECT_LINK" baseColumnNames="FROM_OBJECT_ID" constraintName="FK_OBJECT_LINK_FROM_OBJECT_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_OBJECT" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="OBJECT_LINK" baseColumnNames="FROM_GROUP_ID" constraintName="FK_OBJECT_LINK_FROM_GROUP_ID" referencedTableSchemaName="alloc" referencedTableName="OBJECT_GROUP" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="OBJECT_LINK" baseColumnNames="TO_OBJECT_ID" constraintName="FK_OBJECT_LINK_TO_OBJECT_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_OBJECT" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="OBJECT_LINK" baseColumnNames="TO_GROUP_ID" constraintName="FK_OBJECT_LINK_TO_GROUP_ID" referencedTableSchemaName="alloc" referencedTableName="OBJECT_GROUP" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="SUBJECT_LINK" baseColumnNames="ROLE_ID" constraintName="FK_SUBJECT_LINK_ROLE_ID" referencedTableSchemaName="alloc" referencedTableName="SUBJECT_ROLE" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="SUBJECT_LINK" baseColumnNames="TO_OBJECT_ID" constraintName="FK_SUBJECT_LINK_TO_OBJECT_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_OBJECT" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="SUBJECT_LINK" baseColumnNames="TO_GROUP_ID" constraintName="FK_SUBJECT_LINK_TO_GROUP_ID" referencedTableSchemaName="alloc" referencedTableName="OBJECT_GROUP" referencedColumnNames="ID"/>
+    </changeSet>
+    <changeSet id="9" author="allocation" dbms="postgresql">
+        <sql><![CDATA[ALTER TABLE alloc.SUBJECT_ROLE ADD CONSTRAINT CK_SUBJECT_ROLE_DATES CHECK (END_DATE IS NULL OR END_DATE >= START_DATE)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.OBJECT_GROUP ADD CONSTRAINT CK_OBJECT_GROUP_DATES CHECK (END_DATE IS NULL OR END_DATE >= START_DATE)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.OBJECT_GROUP ADD CONSTRAINT CK_OBJECT_GROUP_FILL_MODE CHECK (FILL_MODE IN ('MANUAL', 'AUTO', 'FOLDER'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.OBJECT_GROUP ADD CONSTRAINT CK_OBJECT_GROUP_AUTO_SQL CHECK (FILL_MODE <> 'AUTO' OR LOAD_SQL IS NOT NULL)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_OBJECT ADD CONSTRAINT CK_ALLOC_OBJECT_DATES CHECK (END_DATE IS NULL OR END_DATE >= START_DATE)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.OBJECT_LINK ADD CONSTRAINT CK_OBJECT_LINK_DATES CHECK (END_DATE IS NULL OR END_DATE >= START_DATE)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.OBJECT_LINK ADD CONSTRAINT CK_OBJECT_LINK_FROM CHECK ((FROM_OBJECT_ID IS NULL) <> (FROM_GROUP_ID IS NULL))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.OBJECT_LINK ADD CONSTRAINT CK_OBJECT_LINK_TO CHECK ((TO_OBJECT_ID IS NULL) <> (TO_GROUP_ID IS NULL))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.OBJECT_LINK ADD CONSTRAINT CK_OBJECT_LINK_WEIGHT_MODE CHECK (WEIGHT_MODE IN ('FIXED_PCT', 'EQUAL', 'METRIC', 'NONE'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.OBJECT_LINK ADD CONSTRAINT CK_OBJECT_LINK_PCT CHECK (WEIGHT_MODE <> 'FIXED_PCT' OR WEIGHT_PCT BETWEEN 0 AND 100)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.OBJECT_LINK ADD CONSTRAINT CK_OBJECT_LINK_NOT_SELF CHECK ((FROM_OBJECT_ID IS NULL OR TO_OBJECT_ID IS NULL OR FROM_OBJECT_ID <> TO_OBJECT_ID) AND (FROM_GROUP_ID IS NULL OR TO_GROUP_ID IS NULL OR FROM_GROUP_ID <> TO_GROUP_ID))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.SUBJECT_LINK ADD CONSTRAINT CK_SUBJECT_LINK_DATES CHECK (END_DATE IS NULL OR END_DATE >= START_DATE)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.SUBJECT_LINK ADD CONSTRAINT CK_SUBJECT_LINK_SUBJECT_TYPE CHECK (SUBJECT_TYPE IN ('DEPARTMENT', 'EMPLOYEE'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.SUBJECT_LINK ADD CONSTRAINT CK_SUBJECT_LINK_TO CHECK ((TO_OBJECT_ID IS NULL) <> (TO_GROUP_ID IS NULL))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.SUBJECT_LINK ADD CONSTRAINT CK_SUBJECT_LINK_WEIGHT_MODE CHECK (WEIGHT_MODE IN ('FIXED_PCT', 'EQUAL', 'METRIC', 'NONE'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.SUBJECT_LINK ADD CONSTRAINT CK_SUBJECT_LINK_PCT CHECK (WEIGHT_MODE <> 'FIXED_PCT' OR WEIGHT_PCT BETWEEN 0 AND 100)]]></sql>
+    </changeSet>
+</databaseChangeLog>

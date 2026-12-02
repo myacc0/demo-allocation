@@ -1,0 +1,9 @@
+.git
+.gradle
+.idea
+.jmix
+build
+target
+node_modules
+src/main/bundles
+src/main/frontend/generated

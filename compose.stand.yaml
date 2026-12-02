@@ -1,0 +1,32 @@
+name: allocation-stand
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: allocation
+      POSTGRES_USER: allocation
+      POSTGRES_PASSWORD: allocation
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U allocation -d allocation"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      MAIN_DATASOURCE_URL: jdbc:postgresql://postgres:5432/allocation
+      MAIN_DATASOURCE_USERNAME: allocation
+      MAIN_DATASOURCE_PASSWORD: allocation
+      MAIN_LIQUIBASE_CONTEXTS: ${ALLOCATION_DATA:-demo}
+    ports:
+      - "${ALLOCATION_PORT:-8080}:8080"
+
+volumes:
+  pgdata:

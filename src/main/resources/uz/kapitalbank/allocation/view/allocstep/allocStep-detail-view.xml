@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://AllocStepDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="allocStepDc"
+                  class="uz.kapitalbank.allocation.entity.AllocStep">
+            <fetchPlan extends="_base">
+                <property name="fromGroup" fetchPlan="_instance_name"/>
+                <property name="toGroup" fetchPlan="_instance_name"/>
+                <property name="amountMetric" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="allocStepDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <integerField id="stepNoField" property="stepNo"/>
+            <textField id="stepNameField" property="stepName"/>
+            <comboBox id="linkSourceField" property="linkSource"/>
+            <entityComboBox id="fromGroupField" property="fromGroup">
+                <actions>
+                    <action id="fromGroupFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.ObjectGroup"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from ObjectGroup e where e.groupName like :searchString escape '\' order by e.groupName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <entityComboBox id="toGroupField" property="toGroup">
+                <actions>
+                    <action id="toGroupFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.ObjectGroup"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from ObjectGroup e where e.groupName like :searchString escape '\' order by e.groupName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <comboBox id="amountSourceField" property="amountSource"/>
+            <entityComboBox id="amountMetricField" property="amountMetric">
+                <actions>
+                    <action id="amountMetricFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.Metric"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from Metric e where e.metricName like :searchString escape '\' order by e.metricName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <textArea id="descriptionField" property="description" height="6em"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

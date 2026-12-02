@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://SubjectLinkListView.title"
+      focusComponent="subjectLinksDataGrid">
+    <data>
+        <collection id="subjectLinksDc"
+                    class="uz.kapitalbank.allocation.entity.SubjectLink">
+            <fetchPlan extends="_base">
+                <property name="role" fetchPlan="_instance_name"/>
+                <property name="toObject" fetchPlan="_instance_name"/>
+                <property name="toGroup" fetchPlan="_instance_name"/>
+                <property name="weightMetric" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="subjectLinksDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from SubjectLink e order by e.sysCode]]>
+                    <condition>
+                        <c:jpql>
+                            <c:where>e.createdBy = :createdBy</c:where>
+                        </c:jpql>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="subjectLinksDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="quickFilters" alignItems="BASELINE">
+            <checkbox id="mineOnlyField" label="msg://mineOnly"/>
+        </hbox>
+        <hbox id="buttonsPanel" classNames="alloc-actions-panel" wrap="true" width="100%">
+            <startSlot>
+                <button id="createButton" action="subjectLinksDataGrid.createAction"/>
+                <button id="editButton" action="subjectLinksDataGrid.editAction"/>
+                <button id="removeButton" action="subjectLinksDataGrid.removeAction"/>
+                <button id="excelExportButton" action="subjectLinksDataGrid.excelExportAction"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="subjectLinksDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="subjectLinksDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  columnReorderingAllowed="true"
+                  dataContainer="subjectLinksDc">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+                <action id="excelExportAction" type="grdexp_excelExport"/>
+            </actions>
+            <columns resizable="true">
+                <column property="sysCode"/>
+                <column property="subjectType"/>
+                <column property="subjectCode"/>
+                <column property="subjectName"/>
+                <column property="role"/>
+                <column property="toObject"/>
+                <column property="toGroup"/>
+                <column property="weightMode"/>
+                <column property="weightPct"/>
+                <column property="weightMetric"/>
+                <column key="donorControl" header="msg://donorControl" sortable="false"/>
+                <column property="startDate"/>
+                <column property="endDate"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

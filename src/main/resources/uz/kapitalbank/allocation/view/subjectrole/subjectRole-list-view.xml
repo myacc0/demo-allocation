@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://SubjectRoleListView.title"
+      focusComponent="subjectRolesDataGrid">
+    <data>
+        <collection id="subjectRolesDc"
+                    class="uz.kapitalbank.allocation.entity.SubjectRole">
+            <fetchPlan extends="_base">
+                <property name="parent" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="subjectRolesDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from SubjectRole e order by e.roleCode]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="subjectRolesDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="alloc-actions-panel" wrap="true" width="100%">
+            <startSlot>
+                <button id="createButton" action="subjectRolesDataGrid.createAction"/>
+                <button id="editButton" action="subjectRolesDataGrid.editAction"/>
+                <button id="removeButton" action="subjectRolesDataGrid.removeAction"/>
+            </startSlot>
+        </hbox>
+        <treeDataGrid id="subjectRolesDataGrid" hierarchyProperty="parent"
+                  width="100%"
+                  minHeight="20em"
+                  columnReorderingAllowed="true"
+                  dataContainer="subjectRolesDc">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="roleName"/>
+                <column property="roleCode"/>
+                <column property="shortName"/>
+                <column property="allocation"/>
+                <column property="startDate"/>
+                <column property="endDate"/>
+                <column property="description"/>
+            </columns>
+        </treeDataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

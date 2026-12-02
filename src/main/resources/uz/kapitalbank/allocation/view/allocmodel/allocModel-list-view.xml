@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://AllocModelListView.title"
+      focusComponent="allocModelsDataGrid">
+    <data>
+        <collection id="allocModelsDc"
+                    class="uz.kapitalbank.allocation.entity.AllocModel">
+            <fetchPlan extends="_base">
+                <property name="calcPeriod" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="allocModelsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from AllocModel e order by e.sysCode]]>
+                </query>
+            </loader>
+        </collection>
+        <collection id="runningRunsDc" class="uz.kapitalbank.allocation.entity.CalcRun">
+            <fetchPlan extends="_base">
+                <property name="model" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="runningRunsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from CalcRun e where e.runKind = 'MODEL' and e.status in ('QUEUED', 'RUNNING') order by e.queuedAt]]>
+                </query>
+            </loader>
+        </collection>
+        <collection id="journalRunsDc" class="uz.kapitalbank.allocation.entity.CalcRun">
+            <fetchPlan extends="_base">
+                <property name="model" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="journalRunsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from CalcRun e where e.runKind = 'MODEL' order by e.queuedAt desc]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <tabSheet id="modelTabs" width="100%" height="100%">
+            <tab id="catalogTab" label="msg://catalogTab">
+                <vbox padding="false" width="100%" height="100%">
+                <genericFilter id="genericFilter" dataLoader="allocModelsDl">
+                    <properties include=".*"/>
+                </genericFilter>
+                <hbox id="buttonsPanel" classNames="alloc-actions-panel" wrap="true" width="100%" alignItems="BASELINE">
+                    <startSlot>
+                        <button id="createButton" action="allocModelsDataGrid.createAction"/>
+                        <button id="editButton" action="allocModelsDataGrid.editAction"/>
+                        <button id="removeButton" action="allocModelsDataGrid.removeAction"/>
+                        <datePicker id="periodField" label="msg://period"/>
+                        <button id="runButton" action="allocModelsDataGrid.runAction"/>
+                    </startSlot>
+                    <endSlot>
+                        <simplePagination id="pagination" dataLoader="allocModelsDl"/>
+                    </endSlot>
+                </hbox>
+                <dataGrid id="allocModelsDataGrid"
+                          width="100%"
+                          minHeight="20em"
+                          columnReorderingAllowed="true"
+                          dataContainer="allocModelsDc">
+                    <actions>
+                        <action id="createAction" type="list_create"/>
+                        <action id="editAction" type="list_edit"/>
+                        <action id="removeAction" type="list_remove"/>
+                        <action id="runAction" type="list_itemTracking" text="msg://run" icon="PLAY"/>
+                    </actions>
+                    <columns resizable="true">
+                        <column property="sysCode"/>
+                        <column property="modelCode"/>
+                        <column property="modelName"/>
+                        <column property="calcPeriod"/>
+                        <column property="status"/>
+                        <column property="scheduleCron"/>
+                        <column property="startDate"/>
+                        <column property="endDate"/>
+                    </columns>
+                </dataGrid>
+                </vbox>
+            </tab>
+            <tab id="runningRunsTab" label="msg://runningRunsTab">
+                <vbox padding="false" width="100%" height="100%">
+                    <hbox classNames="alloc-actions-panel" width="100%">
+                        <startSlot>
+                            <button action="runningRunsDataGrid.readAction"/>
+                            <button action="runningRunsDataGrid.refreshAction"/>
+                        </startSlot>
+                    </hbox>
+                    <dataGrid id="runningRunsDataGrid" width="100%" minHeight="20em" dataContainer="runningRunsDc">
+                        <actions>
+                            <action id="readAction" type="list_read"/>
+                            <action id="refreshAction" type="list_refresh"/>
+                        </actions>
+                        <columns resizable="true">
+                            <column property="sysCode"/>
+                            <column property="model"/>
+                            <column property="periodStart"/>
+                            <column property="status"/>
+                            <column property="triggerType"/>
+                            <column property="startedBy"/>
+                            <column property="queuedAt"/>
+                            <column property="startedAt"/>
+                            <column property="finishedAt"/>
+                            <column property="rowsTotal"/>
+                        </columns>
+                    </dataGrid>
+                </vbox>
+            </tab>
+            <tab id="journalRunsTab" label="msg://journalRunsTab">
+                <vbox padding="false" width="100%" height="100%">
+                    <hbox classNames="alloc-actions-panel" width="100%">
+                        <startSlot>
+                            <button action="journalRunsDataGrid.readAction"/>
+                            <button action="journalRunsDataGrid.refreshAction"/>
+                        </startSlot>
+                        <endSlot>
+                            <simplePagination dataLoader="journalRunsDl"/>
+                        </endSlot>
+                    </hbox>
+                    <dataGrid id="journalRunsDataGrid" width="100%" minHeight="20em" dataContainer="journalRunsDc">
+                        <actions>
+                            <action id="readAction" type="list_read"/>
+                            <action id="refreshAction" type="list_refresh"/>
+                        </actions>
+                        <columns resizable="true">
+                            <column property="sysCode"/>
+                            <column property="model"/>
+                            <column property="periodStart"/>
+                            <column property="status"/>
+                            <column property="triggerType"/>
+                            <column property="startedBy"/>
+                            <column property="queuedAt"/>
+                            <column property="startedAt"/>
+                            <column property="finishedAt"/>
+                            <column property="rowsTotal"/>
+                        </columns>
+                    </dataGrid>
+                </vbox>
+            </tab>
+        </tabSheet>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://MetricDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="metricDc"
+                  class="uz.kapitalbank.allocation.entity.Metric">
+            <fetchPlan extends="_base">
+                <property name="metricGroup" fetchPlan="_instance_name"/>
+                <property name="valueType" fetchPlan="_instance_name"/>
+                <property name="calcPeriod" fetchPlan="_base"/>
+                <property name="objectGroup" fetchPlan="_instance_name"/>
+                <property name="linkedGroup" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="metricDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <textField id="metricCodeField" property="metricCode"/>
+            <entityComboBox id="metricGroupField" property="metricGroup">
+                <actions>
+                    <action id="metricGroupFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.MetricGroup"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from MetricGroup e where e.groupName like :searchString escape '\' order by e.groupName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <textField id="metricNameField" property="metricName"/>
+            <entityComboBox id="valueTypeField" property="valueType">
+                <actions>
+                    <action id="valueTypeFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.MetricValueType"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from MetricValueType e where e.name like :searchString escape '\' order by e.name]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <entityComboBox id="calcPeriodField" property="calcPeriod">
+                <actions>
+                    <action id="calcPeriodFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.CalcPeriod"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from CalcPeriod e where e.name like :searchString escape '\' order by e.name]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <comboBox id="grainField" property="grain"/>
+            <entityComboBox id="objectGroupField" property="objectGroup">
+                <actions>
+                    <action id="objectGroupFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.ObjectGroup"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from ObjectGroup e where e.groupName like :searchString escape '\' order by e.groupName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <entityComboBox id="linkedGroupField" property="linkedGroup">
+                <actions>
+                    <action id="linkedGroupFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.ObjectGroup"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from ObjectGroup e where e.groupName like :searchString escape '\' order by e.groupName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <comboBox id="calcKindField" property="calcKind"/>
+            <checkbox id="activeField" property="active" required="false"/>
+            <textField id="scheduleCronField" property="scheduleCron"/>
+            <datePicker id="startDateField" property="startDate"/>
+            <datePicker id="endDateField" property="endDate"/>
+            <textArea id="descriptionField" property="description" height="6em"/>
+            <textArea id="formulaField" property="formula" height="6em" colspan="2" helperText="msg://formulaHint"/>
+            <codeEditor id="valueSqlField" property="valueSql" mode="SQL" height="14em" width="100%" showLineNumbers="true" colspan="2"/>
+        </formLayout>
+        <span id="sqlHint"/>
+        <hbox id="runActions" alignItems="BASELINE">
+            <datePicker id="periodField" label="msg://period"/>
+            <button id="testRunButton" text="msg://testRun" icon="PLAY"/>
+            <button id="calculateButton" text="msg://calculate" icon="CALC"/>
+        </hbox>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

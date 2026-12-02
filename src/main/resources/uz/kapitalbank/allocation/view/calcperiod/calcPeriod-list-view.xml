@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://CalcPeriodListView.title"
+      focusComponent="calcPeriodsDataGrid">
+    <data>
+        <collection id="calcPeriodsDc"
+                    class="uz.kapitalbank.allocation.entity.CalcPeriod">
+            <fetchPlan extends="_base"/>
+            <loader id="calcPeriodsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from CalcPeriod e order by e.sortOrder]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="calcPeriodsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="alloc-actions-panel" wrap="true" width="100%">
+            <startSlot>
+                <button id="refreshButton" action="calcPeriodsDataGrid.refreshAction"/>
+                <button id="excelExportButton" action="calcPeriodsDataGrid.excelExportAction"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="calcPeriodsDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="calcPeriodsDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  columnReorderingAllowed="true"
+                  dataContainer="calcPeriodsDc">
+            <actions>
+                <action id="refreshAction" type="list_refresh"/>
+                <action id="excelExportAction" type="grdexp_excelExport"/>
+            </actions>
+            <columns resizable="true">
+                <column property="code"/>
+                <column property="name"/>
+                <column property="truncUnit"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

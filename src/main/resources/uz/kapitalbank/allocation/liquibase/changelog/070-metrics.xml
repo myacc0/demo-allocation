@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        logicalFilePath="uz/kapitalbank/allocation/liquibase/changelog/070-metrics.xml">
+
+    <changeSet id="1" author="allocation">
+        <createTable schemaName="alloc" tableName="CALC_PERIOD">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_CALC_PERIOD" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="CODE" type="varchar(10)"><constraints nullable="false"/></column>
+            <column name="NAME" type="varchar(64)"><constraints nullable="false"/></column>
+            <column name="TRUNC_UNIT" type="varchar(10)"><constraints nullable="false"/></column>
+            <column name="SORT_ORDER" type="int"><constraints nullable="false"/></column>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="allocation">
+        <createTable schemaName="alloc" tableName="METRIC_VALUE_TYPE">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_METRIC_VALUE_TYPE" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="CODE" type="varchar(10)"><constraints nullable="false"/></column>
+            <column name="NAME" type="varchar(64)"><constraints nullable="false"/></column>
+            <column name="UNIT" type="varchar(10)"><constraints nullable="false"/></column>
+            <column name="IS_ADDITIVE" type="boolean"><constraints nullable="false"/></column>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="allocation">
+        <createTable schemaName="alloc" tableName="METRIC_GROUP">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_METRIC_GROUP" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="PARENT_ID" type="${uuid.type}"></column>
+            <column name="GROUP_CODE" type="varchar(50)"><constraints nullable="false"/></column>
+            <column name="GROUP_NAME" type="varchar(128)"><constraints nullable="false"/></column>
+            <column name="SORT_ORDER" type="int"><constraints nullable="false"/></column>
+            <column name="DESCRIPTION" type="varchar(512)"></column>
+            <column name="START_DATE" type="date"><constraints nullable="false"/></column>
+            <column name="END_DATE" type="date"></column>
+            <column name="CREATED_BY" type="varchar(100)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(100)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="4" author="allocation">
+        <createTable schemaName="alloc" tableName="METRIC">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_METRIC" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="SYS_CODE" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="METRIC_CODE" type="varchar(64)"><constraints nullable="false"/></column>
+            <column name="METRIC_NAME" type="varchar(256)"><constraints nullable="false"/></column>
+            <column name="METRIC_GROUP_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="VALUE_TYPE_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="CALC_PERIOD_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="GRAIN" type="varchar(12)"><constraints nullable="false"/></column>
+            <column name="OBJECT_GROUP_ID" type="${uuid.type}"></column>
+            <column name="LINKED_GROUP_ID" type="${uuid.type}"></column>
+            <column name="CALC_KIND" type="varchar(12)"><constraints nullable="false"/></column>
+            <column name="VALUE_SQL" type="clob"></column>
+            <column name="FORMULA" type="varchar(1024)"></column>
+            <column name="IS_ACTIVE" type="boolean"><constraints nullable="false"/></column>
+            <column name="DESCRIPTION" type="varchar(512)"></column>
+            <column name="START_DATE" type="date"><constraints nullable="false"/></column>
+            <column name="END_DATE" type="date"></column>
+            <column name="CREATED_BY" type="varchar(100)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(100)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="5" author="allocation">
+        <createTable schemaName="alloc" tableName="METRIC_VALUE">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_METRIC_VALUE" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="METRIC_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="PERIOD_START" type="date"><constraints nullable="false"/></column>
+            <column name="PERIOD_END" type="date"><constraints nullable="false"/></column>
+            <column name="OBJECT_ID" type="${uuid.type}"></column>
+            <column name="LINKED_OBJECT_ID" type="${uuid.type}"></column>
+            <column name="SUBJECT_CODE" type="varchar(50)"></column>
+            <column name="VAL" type="numeric(28, 6)"></column>
+            <column name="RUN_ID" type="${uuid.type}"></column>
+        </createTable>
+    </changeSet>
+    <changeSet id="6" author="allocation">
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_VALUE_PERIOD" tableName="METRIC_VALUE"><column name="METRIC_ID"/><column name="PERIOD_START"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_VALUE_RUN_ID" tableName="METRIC_VALUE"><column name="RUN_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_VALUE_LINKED_OBJECT_ID" tableName="METRIC_VALUE"><column name="LINKED_OBJECT_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_VALUE_OBJECT_ID" tableName="METRIC_VALUE"><column name="OBJECT_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_VALUE_METRIC_ID" tableName="METRIC_VALUE"><column name="METRIC_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_CODE" tableName="METRIC" unique="true"><column name="METRIC_CODE"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_SYS_CODE" tableName="METRIC" unique="true"><column name="SYS_CODE"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_LINKED_GROUP_ID" tableName="METRIC"><column name="LINKED_GROUP_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_OBJECT_GROUP_ID" tableName="METRIC"><column name="OBJECT_GROUP_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_CALC_PERIOD_ID" tableName="METRIC"><column name="CALC_PERIOD_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_VALUE_TYPE_ID" tableName="METRIC"><column name="VALUE_TYPE_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_METRIC_GROUP_ID" tableName="METRIC"><column name="METRIC_GROUP_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_GROUP_CODE" tableName="METRIC_GROUP" unique="true"><column name="GROUP_CODE"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_GROUP_PARENT_ID" tableName="METRIC_GROUP"><column name="PARENT_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_METRIC_VALUE_TYPE_CODE" tableName="METRIC_VALUE_TYPE" unique="true"><column name="CODE"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_CALC_PERIOD_CODE" tableName="CALC_PERIOD" unique="true"><column name="CODE"/></createIndex>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="METRIC_GROUP" baseColumnNames="PARENT_ID" constraintName="FK_METRIC_GROUP_PARENT_ID" referencedTableSchemaName="alloc" referencedTableName="METRIC_GROUP" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="METRIC" baseColumnNames="METRIC_GROUP_ID" constraintName="FK_METRIC_METRIC_GROUP_ID" referencedTableSchemaName="alloc" referencedTableName="METRIC_GROUP" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="METRIC" baseColumnNames="VALUE_TYPE_ID" constraintName="FK_METRIC_VALUE_TYPE_ID" referencedTableSchemaName="alloc" referencedTableName="METRIC_VALUE_TYPE" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="METRIC" baseColumnNames="CALC_PERIOD_ID" constraintName="FK_METRIC_CALC_PERIOD_ID" referencedTableSchemaName="alloc" referencedTableName="CALC_PERIOD" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="METRIC" baseColumnNames="OBJECT_GROUP_ID" constraintName="FK_METRIC_OBJECT_GROUP_ID" referencedTableSchemaName="alloc" referencedTableName="OBJECT_GROUP" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="METRIC" baseColumnNames="LINKED_GROUP_ID" constraintName="FK_METRIC_LINKED_GROUP_ID" referencedTableSchemaName="alloc" referencedTableName="OBJECT_GROUP" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="METRIC_VALUE" baseColumnNames="METRIC_ID" constraintName="FK_METRIC_VALUE_METRIC_ID" referencedTableSchemaName="alloc" referencedTableName="METRIC" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="METRIC_VALUE" baseColumnNames="OBJECT_ID" constraintName="FK_METRIC_VALUE_OBJECT_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_OBJECT" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="METRIC_VALUE" baseColumnNames="LINKED_OBJECT_ID" constraintName="FK_METRIC_VALUE_LINKED_OBJECT_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_OBJECT" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="METRIC_VALUE" baseColumnNames="RUN_ID" constraintName="FK_METRIC_VALUE_RUN_ID" referencedTableSchemaName="alloc" referencedTableName="CALC_RUN" referencedColumnNames="ID"/>
+        <addColumn schemaName="alloc" tableName="OBJECT_LINK"><column name="WEIGHT_METRIC_ID" type="${uuid.type}"/></addColumn>
+        <createIndex schemaName="alloc" indexName="IDX_OBJECT_LINK_WEIGHT_METRIC_ID" tableName="OBJECT_LINK"><column name="WEIGHT_METRIC_ID"/></createIndex>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="OBJECT_LINK" baseColumnNames="WEIGHT_METRIC_ID" constraintName="FK_OBJECT_LINK_WEIGHT_METRIC_ID" referencedTableSchemaName="alloc" referencedTableName="METRIC" referencedColumnNames="ID"/>
+        <addColumn schemaName="alloc" tableName="SUBJECT_LINK"><column name="WEIGHT_METRIC_ID" type="${uuid.type}"/></addColumn>
+        <createIndex schemaName="alloc" indexName="IDX_SUBJECT_LINK_WEIGHT_METRIC_ID" tableName="SUBJECT_LINK"><column name="WEIGHT_METRIC_ID"/></createIndex>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="SUBJECT_LINK" baseColumnNames="WEIGHT_METRIC_ID" constraintName="FK_SUBJECT_LINK_WEIGHT_METRIC_ID" referencedTableSchemaName="alloc" referencedTableName="METRIC" referencedColumnNames="ID"/>
+        <addColumn schemaName="alloc" tableName="CALC_RUN"><column name="METRIC_ID" type="${uuid.type}"/></addColumn>
+        <createIndex schemaName="alloc" indexName="IDX_CALC_RUN_METRIC_ID" tableName="CALC_RUN"><column name="METRIC_ID"/></createIndex>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="CALC_RUN" baseColumnNames="METRIC_ID" constraintName="FK_CALC_RUN_METRIC_ID" referencedTableSchemaName="alloc" referencedTableName="METRIC" referencedColumnNames="ID"/>
+    </changeSet>
+    <changeSet id="7" author="allocation" dbms="postgresql">
+        <sql><![CDATA[ALTER TABLE alloc.METRIC ADD CONSTRAINT CK_METRIC_GRAIN CHECK (GRAIN IN ('OBJECT','LINK','SUBJECT','TOTAL'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.METRIC ADD CONSTRAINT CK_METRIC_CALC_KIND CHECK (CALC_KIND IN ('SCRIPT','FORMULA'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.METRIC ADD CONSTRAINT CK_METRIC_SOURCE CHECK ((CALC_KIND = 'SCRIPT' AND VALUE_SQL IS NOT NULL) OR (CALC_KIND = 'FORMULA' AND FORMULA IS NOT NULL))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.METRIC ADD CONSTRAINT CK_METRIC_DATES CHECK (END_DATE IS NULL OR END_DATE >= START_DATE)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.METRIC_GROUP ADD CONSTRAINT CK_METRIC_GROUP_DATES CHECK (END_DATE IS NULL OR END_DATE >= START_DATE)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.OBJECT_LINK ADD CONSTRAINT CK_OBJECT_LINK_METRIC CHECK (WEIGHT_MODE <> 'METRIC' OR WEIGHT_METRIC_ID IS NOT NULL)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.SUBJECT_LINK ADD CONSTRAINT CK_SUBJECT_LINK_METRIC CHECK (WEIGHT_MODE <> 'METRIC' OR WEIGHT_METRIC_ID IS NOT NULL)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.CALC_RUN DROP CONSTRAINT CK_CALC_RUN_REF]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.CALC_RUN ADD CONSTRAINT CK_CALC_RUN_REF CHECK ((RUN_KIND <> 'OBJECT_LOAD' OR OBJECT_GROUP_ID IS NOT NULL) AND (RUN_KIND <> 'METRIC' OR METRIC_ID IS NOT NULL))]]></sql>
+    </changeSet>
+</databaseChangeLog>

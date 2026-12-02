@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://MetricGroupDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="metricGroupDc"
+                  class="uz.kapitalbank.allocation.entity.MetricGroup">
+            <fetchPlan extends="_base">
+                <property name="parent" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="metricGroupDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <entityComboBox id="parentField" property="parent">
+                <actions>
+                    <action id="parentFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.MetricGroup"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from MetricGroup e where e.groupName like :searchString escape '\' order by e.groupName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <textField id="groupCodeField" property="groupCode"/>
+            <textField id="groupNameField" property="groupName"/>
+            <integerField id="sortOrderField" property="sortOrder"/>
+            <datePicker id="startDateField" property="startDate"/>
+            <datePicker id="endDateField" property="endDate"/>
+            <textArea id="descriptionField" property="description" height="6em"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

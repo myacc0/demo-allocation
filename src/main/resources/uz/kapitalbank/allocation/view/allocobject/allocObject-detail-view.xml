@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://AllocObjectDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="allocObjectDc"
+                  class="uz.kapitalbank.allocation.entity.AllocObject">
+            <fetchPlan extends="_base">
+                <property name="objectGroup" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+        <collection id="objectLinksDc" class="uz.kapitalbank.allocation.entity.ObjectLink">
+            <fetchPlan extends="_base">
+                <property name="linkType" fetchPlan="_instance_name"/>
+                <property name="fromObject" fetchPlan="_instance_name"/>
+                <property name="fromGroup" fetchPlan="_instance_name"/>
+                <property name="toObject" fetchPlan="_instance_name"/>
+                <property name="toGroup" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="objectLinksDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from ObjectLink e
+                    where e.fromObject = :container_allocObjectDc or e.toObject = :container_allocObjectDc
+                    order by e.sysCode]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="allocObjectDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <entityComboBox id="objectGroupField" property="objectGroup">
+                <actions>
+                    <action id="objectGroupFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.ObjectGroup"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from ObjectGroup e where e.groupName like :searchString escape '\' order by e.groupName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <textField id="objectCodeField" property="objectCode"/>
+            <textField id="objectNameField" property="objectName"/>
+            <textField id="shortNameField" property="shortName"/>
+            <datePicker id="startDateField" property="startDate"/>
+            <datePicker id="endDateField" property="endDate"/>
+            <textArea id="descriptionField" property="description" height="6em"/>
+        </formLayout>
+        <details id="linksDetails" summaryText="msg://objectLinks" opened="true" width="100%">
+            <dataGrid id="objectLinksDataGrid" dataContainer="objectLinksDc" width="100%" minHeight="12em">
+                <columns resizable="true">
+                    <column property="sysCode"/>
+                    <column property="linkType"/>
+                    <column property="fromObject"/>
+                    <column property="fromGroup"/>
+                    <column property="toObject"/>
+                    <column property="toGroup"/>
+                    <column property="weightMode"/>
+                    <column property="weightPct"/>
+                    <column property="startDate"/>
+                    <column property="endDate"/>
+                </columns>
+            </dataGrid>
+        </details>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

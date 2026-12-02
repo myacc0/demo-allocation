@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://ObjectLinkDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="objectLinkDc"
+                  class="uz.kapitalbank.allocation.entity.ObjectLink">
+            <fetchPlan extends="_base">
+                <property name="linkType" fetchPlan="_instance_name"/>
+                <property name="fromObject" fetchPlan="_instance_name"/>
+                <property name="fromGroup" fetchPlan="_instance_name"/>
+                <property name="toObject" fetchPlan="_instance_name"/>
+                <property name="toGroup" fetchPlan="_instance_name"/>
+                <property name="weightMetric" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="objectLinkDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <entityComboBox id="linkTypeField" property="linkType">
+                <actions>
+                    <action id="linkTypeFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.LinkType"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from LinkType e where e.code <> 'SUBJECT_OBJECT' and e.name like :searchString escape '\' order by e.name]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <radioButtonGroup id="fromLevelField" label="msg://fromLevel"/>
+            <radioButtonGroup id="toLevelField" label="msg://toLevel"/>
+            <entityComboBox id="fromObjectField" property="fromObject">
+                <actions>
+                    <action id="fromObjectFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.AllocObject"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from AllocObject e where e.objectName like :searchString escape '\' order by e.objectName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <entityComboBox id="fromGroupField" property="fromGroup">
+                <actions>
+                    <action id="fromGroupFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.ObjectGroup"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from ObjectGroup e where e.groupName like :searchString escape '\' order by e.groupName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <entityComboBox id="toObjectField" property="toObject">
+                <actions>
+                    <action id="toObjectFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.AllocObject"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from AllocObject e where e.objectName like :searchString escape '\' order by e.objectName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <entityComboBox id="toGroupField" property="toGroup">
+                <actions>
+                    <action id="toGroupFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.ObjectGroup"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from ObjectGroup e where e.groupName like :searchString escape '\' order by e.groupName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <comboBox id="weightModeField" property="weightMode"/>
+            <bigDecimalField id="weightPctField" property="weightPct"/>
+            <entityComboBox id="weightMetricField" property="weightMetric">
+                <actions>
+                    <action id="weightMetricFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.Metric"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from Metric e where e.active = true and e.metricName like :searchString escape '\' order by e.metricName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <datePicker id="startDateField" property="startDate"/>
+            <datePicker id="endDateField" property="endDate"/>
+            <textArea id="descriptionField" property="description" height="6em"/>
+        </formLayout>
+        <span id="shareHint"/>
+        <span id="donorControlHint"/>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

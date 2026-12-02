@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="110-1" author="allocation" dbms="postgresql">
+        <createView schemaName="alloc" viewName="v_alloc_result" replaceIfExists="true"><![CDATA[
+            SELECT r.period_start,
+                   r.period_end,
+                   m.sys_code                                    AS model_code,
+                   m.model_name,
+                   r.step_no,
+                   s.step_name,
+                   r.from_type,
+                   COALESCE(fo.object_code, r.from_subject_code) AS from_code,
+                   COALESCE(fo.object_name, sl.subject_name)     AS from_name,
+                   fg.group_name                                 AS from_group,
+                   tobj.object_code                              AS to_code,
+                   tobj.object_name                              AS to_name,
+                   tg.group_name                                 AS to_group,
+                   r.weight,
+                   r.amount,
+                   r.run_id
+            FROM alloc.alloc_result r
+            JOIN alloc.alloc_model m        ON m.id = r.model_id
+            LEFT JOIN alloc.alloc_step s    ON s.model_id = r.model_id AND s.step_no = r.step_no
+            LEFT JOIN alloc.alloc_object fo ON fo.id = r.from_object_id
+            LEFT JOIN alloc.object_group fg ON fg.id = fo.group_id
+            LEFT JOIN alloc.subject_link sl ON sl.id = r.subject_link_id
+            JOIN alloc.alloc_object tobj    ON tobj.id = r.to_object_id
+            JOIN alloc.object_group tg      ON tg.id = tobj.group_id
+        ]]></createView>
+    </changeSet>
+
+    <changeSet id="110-2" author="allocation" dbms="postgresql">
+        <sql splitStatements="false"><![CDATA[
+            DO $$
+            BEGIN
+                IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'alloc_dwh_reader') THEN
+                    CREATE ROLE alloc_dwh_reader NOLOGIN;
+                END IF;
+            END
+            $$;
+        ]]></sql>
+        <sql>GRANT USAGE ON SCHEMA alloc TO alloc_dwh_reader</sql>
+        <sql>GRANT SELECT ON alloc.v_alloc_result TO alloc_dwh_reader</sql>
+    </changeSet>
+
+</databaseChangeLog>

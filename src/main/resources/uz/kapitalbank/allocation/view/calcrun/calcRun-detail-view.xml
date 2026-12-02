@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://CalcRunDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="calcRunDc"
+                  class="uz.kapitalbank.allocation.entity.CalcRun">
+            <fetchPlan extends="_base">
+                <property name="objectGroup" fetchPlan="_instance_name"/>
+                <property name="metric" fetchPlan="_instance_name"/>
+                <property name="model" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+        <collection id="runStepsDc" class="uz.kapitalbank.allocation.entity.CalcRunStep">
+            <fetchPlan extends="_base"/>
+            <loader id="runStepsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from CalcRunStep e where e.run = :container_calcRunDc order by e.stepNo]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="calcRunDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <textField id="sysCodeField" property="sysCode"/>
+            <comboBox id="statusField" property="status"/>
+            <comboBox id="runKindField" property="runKind"/>
+            <entityPicker id="objectGroupField" property="objectGroup"/>
+            <entityPicker id="metricField" property="metric"/>
+            <entityPicker id="modelField" property="model"/>
+            <datePicker id="periodStartField" property="periodStart"/>
+            <datePicker id="periodEndField" property="periodEnd"/>
+            <comboBox id="triggerTypeField" property="triggerType"/>
+            <textField id="startedByField" property="startedBy"/>
+            <dateTimePicker id="queuedAtField" property="queuedAt"/>
+            <dateTimePicker id="startedAtField" property="startedAt"/>
+            <dateTimePicker id="finishedAtField" property="finishedAt"/>
+            <textField id="rowsTotalField" property="rowsTotal"/>
+            <textField id="rowsNewField" property="rowsNew"/>
+            <textField id="rowsUpdatedField" property="rowsUpdated"/>
+            <textField id="rowsClosedField" property="rowsClosed"/>
+            <textField id="rowsErrorField" property="rowsError"/>
+            <textArea id="errorTextField" property="errorText" height="6em" colspan="2"/>
+            <codeEditor id="executedSqlField" property="executedSql" mode="SQL" height="14em" width="100%"
+                        showLineNumbers="true" colspan="2"/>
+        </formLayout>
+        <details id="stepsDetails" summaryText="msg://runSteps" opened="true" width="100%">
+            <dataGrid id="runStepsDataGrid" dataContainer="runStepsDc" width="100%" minHeight="10em">
+                <columns resizable="true">
+                    <column property="stepNo"/>
+                    <column property="stepName"/>
+                    <column property="status"/>
+                    <column property="donorsCnt"/>
+                    <column property="receiversCnt"/>
+                    <column property="amountSource"/>
+                    <column property="amountAllocated"/>
+                    <column property="amountUnallocated"/>
+                    <column property="durationMs"/>
+                    <column property="message"/>
+                </columns>
+            </dataGrid>
+        </details>
+        <hbox id="resultActions">
+            <button id="resultButton" text="msg://showResult" icon="TABLE"/>
+            <button id="unallocatedButton" text="msg://showUnallocated" icon="WARNING"/>
+        </hbox>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    command: >
+      postgres
+      -c shared_buffers=2GB
+      -c work_mem=256MB
+      -c maintenance_work_mem=1GB
+      -c max_wal_size=2GB
+      -c checkpoint_timeout=15min
+    shm_size: 1gb
+    environment:
+      POSTGRES_DB: allocation
+      POSTGRES_USER: allocation
+      POSTGRES_PASSWORD: allocation
+    ports:
+      - "5440:5432"
+    volumes:
+      - allocation-pgdata:/var/lib/postgresql/data
+volumes:
+  allocation-pgdata:

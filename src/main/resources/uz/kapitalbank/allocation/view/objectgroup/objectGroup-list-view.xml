@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://ObjectGroupListView.title"
+      focusComponent="objectGroupsDataGrid">
+    <data>
+        <collection id="objectGroupsDc"
+                    class="uz.kapitalbank.allocation.entity.ObjectGroup">
+            <fetchPlan extends="_base">
+                <property name="parent" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="objectGroupsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from ObjectGroup e order by e.sortOrder]]>
+                    <condition>
+                        <c:jpql>
+                            <c:where>e.createdBy = :createdBy</c:where>
+                        </c:jpql>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="objectGroupsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="quickFilters" alignItems="BASELINE">
+            <checkbox id="mineOnlyField" label="msg://mineOnly"/>
+        </hbox>
+        <hbox id="buttonsPanel" classNames="alloc-actions-panel" wrap="true" width="100%">
+            <startSlot>
+                <button id="createButton" action="objectGroupsDataGrid.createAction"/>
+                <button id="editButton" action="objectGroupsDataGrid.editAction"/>
+                <button id="removeButton" action="objectGroupsDataGrid.removeAction"/>
+                <button id="loadObjectsButton" action="objectGroupsDataGrid.loadObjectsAction"/>
+            </startSlot>
+        </hbox>
+        <treeDataGrid id="objectGroupsDataGrid" hierarchyProperty="parent"
+                  width="100%"
+                  minHeight="20em"
+                  columnReorderingAllowed="true"
+                  dataContainer="objectGroupsDc">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+                <action id="loadObjectsAction" type="list_itemTracking" text="msg://loadObjects" icon="DOWNLOAD"/>
+            </actions>
+            <columns resizable="true">
+                <column property="groupName"/>
+                <column property="groupCode"/>
+                <column property="sysCode"/>
+                <column property="fillMode"/>
+                <column key="objectCount" header="msg://objectCount" sortable="false"/>
+                <column property="lastSyncAt"/>
+                <column property="lastSyncStatus"/>
+                <column property="startDate"/>
+                <column property="endDate"/>
+            </columns>
+        </treeDataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

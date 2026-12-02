@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://AllocResultListView.title"
+      focusComponent="allocResultsDataGrid">
+    <data>
+        <collection id="allocResultsDc"
+                    class="uz.kapitalbank.allocation.entity.AllocResult">
+            <fetchPlan extends="_base">
+                <property name="model" fetchPlan="_instance_name"/>
+                <property name="fromObject" fetchPlan="_instance_name"/>
+                <property name="toObject" fetchPlan="_instance_name"/>
+                <property name="objectLink" fetchPlan="_instance_name"/>
+                <property name="subjectLink" fetchPlan="_instance_name"/>
+                <property name="run" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="allocResultsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from AllocResult e order by e.periodStart desc, e.stepNo]]>
+                    <condition>
+                        <c:jpql>
+                            <c:where>e.run.id = :runId</c:where>
+                        </c:jpql>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="allocResultsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="alloc-actions-panel" wrap="true" width="100%">
+            <startSlot>
+                <button id="refreshButton" action="allocResultsDataGrid.refreshAction"/>
+                <button id="excelExportButton" action="allocResultsDataGrid.excelExportAction"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="allocResultsDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="allocResultsDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  columnReorderingAllowed="true"
+                  dataContainer="allocResultsDc">
+            <actions>
+                <action id="refreshAction" type="list_refresh"/>
+                <action id="excelExportAction" type="grdexp_excelExport"/>
+            </actions>
+            <columns resizable="true">
+                <column property="model"/>
+                <column property="periodStart"/>
+                <column property="stepNo"/>
+                <column property="fromType"/>
+                <column property="fromObject"/>
+                <column property="fromSubjectCode"/>
+                <column property="toObject"/>
+                <column property="weight"/>
+                <column property="amount"/>
+                <column property="objectLink"/>
+                <column property="subjectLink"/>
+                <column property="run"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

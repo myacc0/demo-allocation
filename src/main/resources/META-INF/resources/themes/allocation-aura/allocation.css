@@ -1,0 +1,45 @@
+:root {
+    --alloc-accent: #ffd409;
+    --aura-accent-color-light: var(--alloc-accent);
+    --aura-accent-color-dark: var(--alloc-accent);
+    --aura-background-color-light: #f2f0f5;
+    --vaadin-grid-row-selected-background-color: color-mix(in srgb, var(--alloc-accent) 60%, transparent);
+}
+
+.alloc-actions-panel {
+    padding: 0.2em 0;
+    box-sizing: border-box;
+}
+
+.alloc-icon-button::part(label) {
+    display: none;
+}
+
+vaadin-button.alloc-icon-button.alloc-icon-button {
+    --vaadin-button-gap: 0;
+    min-width: 2.25em;
+    padding-inline: var(--vaadin-padding-s);
+    justify-content: center;
+    border: 1px solid color-mix(in srgb, var(--alloc-accent) 80%, black);
+}
+
+vaadin-button.alloc-icon-button.alloc-icon-button:not([theme~="primary"]) {
+    --vaadin-button-background: #f5f3f6;
+    --vaadin-button-border-color: #c9c5d1;
+    border-color: #c9c5d1;
+}
+
+.alloc-badge-ok {
+    --aura-accent-color-light: var(--aura-green);
+    --aura-accent-color-dark: var(--aura-green);
+}
+
+.alloc-badge-error {
+    --aura-accent-color-light: var(--aura-red);
+    --aura-accent-color-dark: var(--aura-red);
+}
+
+.alloc-badge-progress {
+    --aura-accent-color-light: var(--aura-blue);
+    --aura-accent-color-dark: var(--aura-blue);
+}

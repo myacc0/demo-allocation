@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/flowui/menu">
+
+    <menu id="alloc" title="msg://uz.kapitalbank.allocation/menu.alloc.title" opened="true">
+        <item view="AllocObject.list" title="msg://uz.kapitalbank.allocation.view.allocobject/AllocObjectListView.title"/>
+        <menu id="allocDicts" title="msg://uz.kapitalbank.allocation/menu.allocDicts.title" opened="true">
+            <item view="ObjectGroup.list" title="msg://uz.kapitalbank.allocation.view.objectgroup/ObjectGroupListView.title"/>
+            <item view="SubjectRole.list" title="msg://uz.kapitalbank.allocation.view.subjectrole/SubjectRoleListView.title"/>
+            <item view="LinkType.list" title="msg://uz.kapitalbank.allocation.view.linktype/LinkTypeListView.title"/>
+        </menu>
+        <menu id="allocLinks" title="msg://uz.kapitalbank.allocation/menu.allocLinks.title" opened="true">
+            <item view="ObjectLink.list" title="msg://uz.kapitalbank.allocation.view.objectlink/ObjectLinkListView.title"/>
+            <item view="SubjectLink.list" title="msg://uz.kapitalbank.allocation.view.subjectlink/SubjectLinkListView.title"/>
+        </menu>
+        <menu id="allocMetrics" title="msg://uz.kapitalbank.allocation/menu.allocMetrics.title" opened="true">
+            <item view="CalcPeriod.list" title="msg://uz.kapitalbank.allocation.view.calcperiod/CalcPeriodListView.title"/>
+            <item view="MetricValueType.list" title="msg://uz.kapitalbank.allocation.view.metricvaluetype/MetricValueTypeListView.title"/>
+            <item view="MetricGroup.list" title="msg://uz.kapitalbank.allocation.view.metricgroup/MetricGroupListView.title"/>
+            <item view="Metric.list" title="msg://uz.kapitalbank.allocation.view.metric/MetricListView.title"/>
+            <item view="MetricValue.list" title="msg://uz.kapitalbank.allocation.view.metricvalue/MetricValueListView.title"/>
+        </menu>
+        <item view="AllocModel.list" title="msg://uz.kapitalbank.allocation.view.allocmodel/AllocModelListView.title"/>
+        <item view="CalcRun.list" title="msg://uz.kapitalbank.allocation.view.calcrun/CalcRunListView.title"/>
+        <item view="AllocResult.list" title="msg://uz.kapitalbank.allocation.view.allocresult/AllocResultListView.title"/>
+        <item view="AllocUnallocated.list" title="msg://uz.kapitalbank.allocation.view.allocunallocated/AllocUnallocatedListView.title"/>
+    </menu>
+
+    <menu id="application" title="msg://uz.kapitalbank.allocation/menu.application.title">
+        <item view="User.list" title="msg://uz.kapitalbank.allocation.view.user/UserListView.title"/>
+    </menu>
+
+</menu-config>

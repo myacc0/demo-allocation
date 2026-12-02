@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://AllocObjectListView.title"
+      focusComponent="allocObjectsDataGrid">
+    <data>
+        <collection id="allocObjectsDc"
+                    class="uz.kapitalbank.allocation.entity.AllocObject">
+            <fetchPlan extends="_base">
+                <property name="objectGroup" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="allocObjectsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from AllocObject e order by e.objectGroup.groupName, e.objectCode]]>
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.objectGroup.id in :groupIds</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.startDate &lt;= :activeOn and (e.endDate is null or e.endDate >= :activeOn)</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.createdBy = :createdBy</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="allocObjectsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="quickFilters" alignItems="BASELINE">
+            <entityComboBox id="groupFilterField" metaClass="ObjectGroup" label="msg://groupFilter" width="24em">
+                <actions>
+                    <action id="groupFilterClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.ObjectGroup"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from ObjectGroup e where e.groupName like :searchString escape '\' order by e.groupName]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <checkbox id="activeOnlyField" label="msg://activeOnly"/>
+            <checkbox id="mineOnlyField" label="msg://mineOnly"/>
+        </hbox>
+        <hbox id="buttonsPanel" classNames="alloc-actions-panel" wrap="true" width="100%">
+            <startSlot>
+                <button id="createButton" action="allocObjectsDataGrid.createAction"/>
+                <button id="editButton" action="allocObjectsDataGrid.editAction"/>
+                <button id="removeButton" action="allocObjectsDataGrid.removeAction"/>
+                <button id="excelExportButton" action="allocObjectsDataGrid.excelExportAction"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="allocObjectsDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="allocObjectsDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  columnReorderingAllowed="true"
+                  dataContainer="allocObjectsDc">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+                <action id="excelExportAction" type="grdexp_excelExport"/>
+            </actions>
+            <columns resizable="true">
+                <column property="sysCode"/>
+                <column property="objectGroup"/>
+                <column property="objectCode"/>
+                <column property="objectName"/>
+                <column property="shortName"/>
+                <column property="startDate"/>
+                <column property="endDate"/>
+                <column property="description"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://AllocModelDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="allocModelDc"
+                  class="uz.kapitalbank.allocation.entity.AllocModel">
+            <fetchPlan extends="_base">
+                <property name="calcPeriod" fetchPlan="_instance_name"/>
+                <property name="steps" fetchPlan="_base">
+                    <property name="fromGroup" fetchPlan="_instance_name"/>
+                    <property name="toGroup" fetchPlan="_instance_name"/>
+                    <property name="amountMetric" fetchPlan="_instance_name"/>
+                </property>
+            </fetchPlan>
+            <loader/>
+            <collection id="stepsDc" property="steps"/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="allocModelDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <textField id="modelCodeField" property="modelCode"/>
+            <textField id="modelNameField" property="modelName"/>
+            <entityComboBox id="calcPeriodField" property="calcPeriod">
+                <actions>
+                    <action id="calcPeriodFieldClear" type="entity_clear"/>
+                </actions>
+                <itemsQuery class="uz.kapitalbank.allocation.entity.CalcPeriod"
+                            searchStringFormat="(?i)%${inputString}%"
+                            escapeValueForLike="true">
+                    <query>
+                        <![CDATA[select e from CalcPeriod e where e.name like :searchString escape '\' order by e.name]]>
+                    </query>
+                </itemsQuery>
+            </entityComboBox>
+            <comboBox id="statusField" property="status"/>
+            <textField id="scheduleCronField" property="scheduleCron"/>
+            <datePicker id="startDateField" property="startDate"/>
+            <datePicker id="endDateField" property="endDate"/>
+            <textArea id="descriptionField" property="description" height="6em"/>
+        </formLayout>
+        <h4 id="stepsHeader" text="msg://steps"/>
+        <hbox id="stepButtonsPanel">
+            <button id="createStepButton" action="stepsDataGrid.createAction"/>
+            <button id="editStepButton" action="stepsDataGrid.editAction"/>
+            <button id="removeStepButton" action="stepsDataGrid.removeAction"/>
+            <button id="moveUpButton" action="stepsDataGrid.moveUpAction"/>
+            <button id="moveDownButton" action="stepsDataGrid.moveDownAction"/>
+        </hbox>
+        <dataGrid id="stepsDataGrid" dataContainer="stepsDc" width="100%" minHeight="14em">
+            <actions>
+                <action id="createAction" type="list_create">
+                    <properties>
+                        <property name="openMode" value="DIALOG"/>
+                    </properties>
+                </action>
+                <action id="editAction" type="list_edit">
+                    <properties>
+                        <property name="openMode" value="DIALOG"/>
+                    </properties>
+                </action>
+                <action id="removeAction" type="list_remove"/>
+                <action id="moveUpAction" type="list_itemTracking" text="msg://moveUp" icon="ARROW_UP"/>
+                <action id="moveDownAction" type="list_itemTracking" text="msg://moveDown" icon="ARROW_DOWN"/>
+            </actions>
+            <columns resizable="true">
+                <column property="stepNo" sortable="false"/>
+                <column property="stepName" sortable="false"/>
+                <column property="linkSource" sortable="false"/>
+                <column property="fromGroup" sortable="false"/>
+                <column property="toGroup" sortable="false"/>
+                <column property="amountSource" sortable="false"/>
+                <column property="amountMetric" sortable="false"/>
+            </columns>
+        </dataGrid>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

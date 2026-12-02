@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        logicalFilePath="uz/kapitalbank/allocation/liquibase/changelog/090-models.xml">
+
+    <changeSet id="1" author="allocation">
+        <createTable schemaName="alloc" tableName="ALLOC_MODEL">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_MODEL" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="SYS_CODE" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="MODEL_CODE" type="varchar(50)"><constraints nullable="false"/></column>
+            <column name="MODEL_NAME" type="varchar(256)"><constraints nullable="false"/></column>
+            <column name="CALC_PERIOD_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="STATUS" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="SCHEDULE_CRON" type="varchar(64)"></column>
+            <column name="DESCRIPTION" type="varchar(512)"></column>
+            <column name="START_DATE" type="date"><constraints nullable="false"/></column>
+            <column name="END_DATE" type="date"></column>
+            <column name="CREATED_BY" type="varchar(100)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(100)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="allocation">
+        <createTable schemaName="alloc" tableName="ALLOC_STEP">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_STEP" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="MODEL_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="STEP_NO" type="int"><constraints nullable="false"/></column>
+            <column name="STEP_NAME" type="varchar(128)"><constraints nullable="false"/></column>
+            <column name="LINK_SOURCE" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="FROM_GROUP_ID" type="${uuid.type}"></column>
+            <column name="TO_GROUP_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="AMOUNT_SOURCE" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="AMOUNT_METRIC_ID" type="${uuid.type}"></column>
+            <column name="DESCRIPTION" type="varchar(512)"></column>
+            <column name="CREATED_BY" type="varchar(100)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(100)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="allocation">
+        <createTable schemaName="alloc" tableName="CALC_RUN_STEP">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_CALC_RUN_STEP" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="RUN_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="STEP_NO" type="int"><constraints nullable="false"/></column>
+            <column name="STEP_NAME" type="varchar(128)"><constraints nullable="false"/></column>
+            <column name="STATUS" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="DONORS_CNT" type="bigint"></column>
+            <column name="RECEIVERS_CNT" type="bigint"></column>
+            <column name="AMOUNT_SOURCE" type="numeric(28, 2)"></column>
+            <column name="AMOUNT_ALLOCATED" type="numeric(28, 2)"></column>
+            <column name="AMOUNT_UNALLOCATED" type="numeric(28, 2)"></column>
+            <column name="DURATION_MS" type="bigint"></column>
+            <column name="MESSAGE" type="varchar(2048)"></column>
+        </createTable>
+    </changeSet>
+    <changeSet id="4" author="allocation">
+        <createTable schemaName="alloc" tableName="ALLOC_RESULT">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_RESULT" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="MODEL_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="PERIOD_START" type="date"><constraints nullable="false"/></column>
+            <column name="PERIOD_END" type="date"><constraints nullable="false"/></column>
+            <column name="STEP_NO" type="int"><constraints nullable="false"/></column>
+            <column name="FROM_TYPE" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="FROM_OBJECT_ID" type="${uuid.type}"></column>
+            <column name="FROM_SUBJECT_CODE" type="varchar(50)"></column>
+            <column name="TO_OBJECT_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="OBJECT_LINK_ID" type="${uuid.type}"></column>
+            <column name="SUBJECT_LINK_ID" type="${uuid.type}"></column>
+            <column name="WEIGHT" type="numeric(18, 10)"><constraints nullable="false"/></column>
+            <column name="AMOUNT" type="numeric(28, 2)"><constraints nullable="false"/></column>
+            <column name="RUN_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+        </createTable>
+    </changeSet>
+    <changeSet id="5" author="allocation">
+        <createTable schemaName="alloc" tableName="ALLOC_UNALLOCATED">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_UNALLOCATED" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="MODEL_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+            <column name="PERIOD_START" type="date"><constraints nullable="false"/></column>
+            <column name="PERIOD_END" type="date"><constraints nullable="false"/></column>
+            <column name="STEP_NO" type="int"><constraints nullable="false"/></column>
+            <column name="FROM_TYPE" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="FROM_OBJECT_ID" type="${uuid.type}"></column>
+            <column name="FROM_SUBJECT_CODE" type="varchar(50)"></column>
+            <column name="AMOUNT_SOURCE" type="numeric(28, 2)"><constraints nullable="false"/></column>
+            <column name="AMOUNT_ALLOCATED" type="numeric(28, 2)"><constraints nullable="false"/></column>
+            <column name="AMOUNT_REST" type="numeric(28, 2)"><constraints nullable="false"/></column>
+            <column name="REASON" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="RUN_ID" type="${uuid.type}"><constraints nullable="false"/></column>
+        </createTable>
+    </changeSet>
+    <changeSet id="6" author="allocation">
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_UNALLOCATED_PERIOD" tableName="ALLOC_UNALLOCATED"><column name="MODEL_ID"/><column name="PERIOD_START"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_UNALLOCATED_RUN_ID" tableName="ALLOC_UNALLOCATED"><column name="RUN_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_UNALLOCATED_FROM_OBJECT_ID" tableName="ALLOC_UNALLOCATED"><column name="FROM_OBJECT_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_UNALLOCATED_MODEL_ID" tableName="ALLOC_UNALLOCATED"><column name="MODEL_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_RESULT_PERIOD" tableName="ALLOC_RESULT"><column name="MODEL_ID"/><column name="PERIOD_START"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_RESULT_RUN_ID" tableName="ALLOC_RESULT"><column name="RUN_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_RESULT_SUBJECT_LINK_ID" tableName="ALLOC_RESULT"><column name="SUBJECT_LINK_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_RESULT_OBJECT_LINK_ID" tableName="ALLOC_RESULT"><column name="OBJECT_LINK_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_RESULT_TO_OBJECT_ID" tableName="ALLOC_RESULT"><column name="TO_OBJECT_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_RESULT_FROM_OBJECT_ID" tableName="ALLOC_RESULT"><column name="FROM_OBJECT_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_RESULT_MODEL_ID" tableName="ALLOC_RESULT"><column name="MODEL_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_CALC_RUN_STEP_RUN_ID" tableName="CALC_RUN_STEP"><column name="RUN_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_STEP_AMOUNT_METRIC_ID" tableName="ALLOC_STEP"><column name="AMOUNT_METRIC_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_STEP_TO_GROUP_ID" tableName="ALLOC_STEP"><column name="TO_GROUP_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_STEP_FROM_GROUP_ID" tableName="ALLOC_STEP"><column name="FROM_GROUP_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_STEP_MODEL_ID" tableName="ALLOC_STEP"><column name="MODEL_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_MODEL_CODE" tableName="ALLOC_MODEL" unique="true"><column name="MODEL_CODE"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_MODEL_SYS_CODE" tableName="ALLOC_MODEL" unique="true"><column name="SYS_CODE"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_ALLOC_MODEL_CALC_PERIOD_ID" tableName="ALLOC_MODEL"><column name="CALC_PERIOD_ID"/></createIndex>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_MODEL" baseColumnNames="CALC_PERIOD_ID" constraintName="FK_ALLOC_MODEL_CALC_PERIOD_ID" referencedTableSchemaName="alloc" referencedTableName="CALC_PERIOD" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_STEP" baseColumnNames="MODEL_ID" constraintName="FK_ALLOC_STEP_MODEL_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_MODEL" referencedColumnNames="ID" onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_STEP" baseColumnNames="FROM_GROUP_ID" constraintName="FK_ALLOC_STEP_FROM_GROUP_ID" referencedTableSchemaName="alloc" referencedTableName="OBJECT_GROUP" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_STEP" baseColumnNames="TO_GROUP_ID" constraintName="FK_ALLOC_STEP_TO_GROUP_ID" referencedTableSchemaName="alloc" referencedTableName="OBJECT_GROUP" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_STEP" baseColumnNames="AMOUNT_METRIC_ID" constraintName="FK_ALLOC_STEP_AMOUNT_METRIC_ID" referencedTableSchemaName="alloc" referencedTableName="METRIC" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="CALC_RUN_STEP" baseColumnNames="RUN_ID" constraintName="FK_CALC_RUN_STEP_RUN_ID" referencedTableSchemaName="alloc" referencedTableName="CALC_RUN" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_RESULT" baseColumnNames="MODEL_ID" constraintName="FK_ALLOC_RESULT_MODEL_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_MODEL" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_RESULT" baseColumnNames="FROM_OBJECT_ID" constraintName="FK_ALLOC_RESULT_FROM_OBJECT_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_OBJECT" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_RESULT" baseColumnNames="TO_OBJECT_ID" constraintName="FK_ALLOC_RESULT_TO_OBJECT_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_OBJECT" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_RESULT" baseColumnNames="OBJECT_LINK_ID" constraintName="FK_ALLOC_RESULT_OBJECT_LINK_ID" referencedTableSchemaName="alloc" referencedTableName="OBJECT_LINK" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_RESULT" baseColumnNames="SUBJECT_LINK_ID" constraintName="FK_ALLOC_RESULT_SUBJECT_LINK_ID" referencedTableSchemaName="alloc" referencedTableName="SUBJECT_LINK" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_RESULT" baseColumnNames="RUN_ID" constraintName="FK_ALLOC_RESULT_RUN_ID" referencedTableSchemaName="alloc" referencedTableName="CALC_RUN" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_UNALLOCATED" baseColumnNames="MODEL_ID" constraintName="FK_ALLOC_UNALLOCATED_MODEL_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_MODEL" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_UNALLOCATED" baseColumnNames="FROM_OBJECT_ID" constraintName="FK_ALLOC_UNALLOCATED_FROM_OBJECT_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_OBJECT" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="ALLOC_UNALLOCATED" baseColumnNames="RUN_ID" constraintName="FK_ALLOC_UNALLOCATED_RUN_ID" referencedTableSchemaName="alloc" referencedTableName="CALC_RUN" referencedColumnNames="ID"/>
+        <addColumn schemaName="alloc" tableName="CALC_RUN"><column name="MODEL_ID" type="${uuid.type}"/></addColumn>
+        <createIndex schemaName="alloc" indexName="IDX_CALC_RUN_MODEL_ID" tableName="CALC_RUN"><column name="MODEL_ID"/></createIndex>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="CALC_RUN" baseColumnNames="MODEL_ID" constraintName="FK_CALC_RUN_MODEL_ID" referencedTableSchemaName="alloc" referencedTableName="ALLOC_MODEL" referencedColumnNames="ID"/>
+        <addUniqueConstraint schemaName="alloc" tableName="ALLOC_STEP" columnNames="MODEL_ID, STEP_NO" constraintName="UK_ALLOC_STEP_NO" deferrable="true" initiallyDeferred="true"/>
+    </changeSet>
+    <changeSet id="7" author="allocation" dbms="postgresql">
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_MODEL ADD CONSTRAINT CK_ALLOC_MODEL_STATUS CHECK (STATUS IN ('DRAFT','ACTIVE','ARCHIVE'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_MODEL ADD CONSTRAINT CK_ALLOC_MODEL_DATES CHECK (END_DATE IS NULL OR END_DATE >= START_DATE)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_STEP ADD CONSTRAINT CK_ALLOC_STEP_LINK_SOURCE CHECK (LINK_SOURCE IN ('OBJECT_LINK','SUBJECT_LINK'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_STEP ADD CONSTRAINT CK_ALLOC_STEP_AMOUNT_SOURCE CHECK (AMOUNT_SOURCE IN ('METRIC','PREV_STEPS'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_STEP ADD CONSTRAINT CK_ALLOC_STEP_METRIC CHECK (AMOUNT_SOURCE <> 'METRIC' OR AMOUNT_METRIC_ID IS NOT NULL)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_STEP ADD CONSTRAINT CK_ALLOC_STEP_NO CHECK (STEP_NO >= 1)]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_RESULT ADD CONSTRAINT CK_ALLOC_RESULT_FROM_TYPE CHECK (FROM_TYPE IN ('OBJECT','SUBJECT'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_RESULT ALTER COLUMN ID SET DEFAULT gen_random_uuid()]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_RESULT ALTER COLUMN VERSION SET DEFAULT 1]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_UNALLOCATED ALTER COLUMN ID SET DEFAULT gen_random_uuid()]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.ALLOC_UNALLOCATED ALTER COLUMN VERSION SET DEFAULT 1]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.CALC_RUN DROP CONSTRAINT CK_CALC_RUN_REF]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.CALC_RUN ADD CONSTRAINT CK_CALC_RUN_REF CHECK ((RUN_KIND <> 'OBJECT_LOAD' OR OBJECT_GROUP_ID IS NOT NULL) AND (RUN_KIND <> 'METRIC' OR METRIC_ID IS NOT NULL) AND (RUN_KIND <> 'MODEL' OR MODEL_ID IS NOT NULL))]]></sql>
+    </changeSet>
+</databaseChangeLog>

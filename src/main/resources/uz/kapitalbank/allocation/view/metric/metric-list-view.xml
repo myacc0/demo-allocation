@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://MetricListView.title"
+      focusComponent="metricsDataGrid">
+    <data>
+        <collection id="metricsDc"
+                    class="uz.kapitalbank.allocation.entity.Metric">
+            <fetchPlan extends="_base">
+                <property name="metricGroup" fetchPlan="_instance_name"/>
+                <property name="valueType" fetchPlan="_instance_name"/>
+                <property name="calcPeriod" fetchPlan="_instance_name"/>
+                <property name="objectGroup" fetchPlan="_instance_name"/>
+                <property name="linkedGroup" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="metricsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from Metric e order by e.metricCode]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <layout>
+        <genericFilter id="genericFilter" dataLoader="metricsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="alloc-actions-panel" wrap="true" width="100%">
+            <startSlot>
+                <button id="createButton" action="metricsDataGrid.createAction"/>
+                <button id="editButton" action="metricsDataGrid.editAction"/>
+                <button id="removeButton" action="metricsDataGrid.removeAction"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="metricsDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="metricsDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  columnReorderingAllowed="true"
+                  dataContainer="metricsDc">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="metricCode"/>
+                <column property="metricName"/>
+                <column property="metricGroup"/>
+                <column property="valueType"/>
+                <column property="calcPeriod"/>
+                <column property="grain"/>
+                <column property="calcKind"/>
+                <column property="active"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

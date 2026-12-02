@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        logicalFilePath="uz/kapitalbank/allocation/liquibase/changelog/060-calc-run.xml">
+
+    <changeSet id="1" author="allocation">
+        <createTable schemaName="alloc" tableName="CALC_RUN">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_CALC_RUN" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="SYS_CODE" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="RUN_KIND" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="OBJECT_GROUP_ID" type="${uuid.type}"></column>
+            <column name="IS_TEST" type="boolean"><constraints nullable="false"/></column>
+            <column name="PERIOD_START" type="date"></column>
+            <column name="PERIOD_END" type="date"></column>
+            <column name="STATUS" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="TRIGGER_TYPE" type="varchar(16)"><constraints nullable="false"/></column>
+            <column name="STARTED_BY" type="varchar(100)"><constraints nullable="false"/></column>
+            <column name="QUEUED_AT" type="timestamp with time zone"><constraints nullable="false"/></column>
+            <column name="STARTED_AT" type="timestamp with time zone"></column>
+            <column name="FINISHED_AT" type="timestamp with time zone"></column>
+            <column name="ROWS_TOTAL" type="bigint"></column>
+            <column name="ROWS_NEW" type="bigint"></column>
+            <column name="ROWS_UPDATED" type="bigint"></column>
+            <column name="ROWS_CLOSED" type="bigint"></column>
+            <column name="ROWS_ERROR" type="bigint"></column>
+            <column name="EXECUTED_SQL" type="clob"></column>
+            <column name="ERROR_TEXT" type="clob"></column>
+        </createTable>
+        <createIndex schemaName="alloc" indexName="IDX_CALC_RUN_SYS_CODE" tableName="CALC_RUN" unique="true"><column name="SYS_CODE"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_CALC_RUN_OBJECT_GROUP_ID" tableName="CALC_RUN"><column name="OBJECT_GROUP_ID"/></createIndex>
+        <createIndex schemaName="alloc" indexName="IDX_CALC_RUN_STATUS" tableName="CALC_RUN"><column name="STATUS"/><column name="QUEUED_AT"/></createIndex>
+        <addForeignKeyConstraint baseTableSchemaName="alloc" baseTableName="CALC_RUN" baseColumnNames="OBJECT_GROUP_ID"
+                                 constraintName="FK_CALC_RUN_OBJECT_GROUP_ID"
+                                 referencedTableSchemaName="alloc" referencedTableName="OBJECT_GROUP" referencedColumnNames="ID"/>
+    </changeSet>
+    <changeSet id="2" author="allocation" dbms="postgresql">
+        <sql><![CDATA[ALTER TABLE alloc.CALC_RUN ADD CONSTRAINT CK_CALC_RUN_KIND CHECK (RUN_KIND IN ('OBJECT_LOAD','METRIC','MODEL'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.CALC_RUN ADD CONSTRAINT CK_CALC_RUN_STATUS CHECK (STATUS IN ('QUEUED','RUNNING','SUCCESS','CONTROL_FAILED','FAILED'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.CALC_RUN ADD CONSTRAINT CK_CALC_RUN_TRIGGER CHECK (TRIGGER_TYPE IN ('SCHEDULE','MANUAL'))]]></sql>
+        <sql><![CDATA[ALTER TABLE alloc.CALC_RUN ADD CONSTRAINT CK_CALC_RUN_REF CHECK (RUN_KIND <> 'OBJECT_LOAD' OR OBJECT_GROUP_ID IS NOT NULL)]]></sql>
+    </changeSet>
+</databaseChangeLog>
