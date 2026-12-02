@@ -26,7 +26,7 @@ services:
       MAIN_DATASOURCE_PASSWORD: allocation
       MAIN_LIQUIBASE_CONTEXTS: ${ALLOCATION_DATA:-demo}
     ports:
-      - "${ALLOCATION_PORT:-8080}:8080"
+      - "${ALLOCATION_PORT:-8083}:8083"
 
 volumes:
   pgdata:
