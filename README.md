@@ -60,6 +60,23 @@ docker compose -f compose.stand.yaml down -v    # остановить и уда
 | `MAIN_DATASOURCE_URL` | адрес базы данных |
 | `MAIN_DATASOURCE_USERNAME`, `MAIN_DATASOURCE_PASSWORD` | учётная запись базы |
 | `MAIN_LIQUIBASE_CONTEXTS` | `demo` — с демо-данными, любое другое значение — без них |
+| `STARROCKS_DATASOURCE_URL` | адрес StarRocks (DWH), по умолчанию `jdbc:mysql://host.docker.internal:9030/dwh?...` — StarRocks на машине, где запущен Docker |
+| `STARROCKS_DATASOURCE_USERNAME`, `STARROCKS_DATASOURCE_PASSWORD` | учётная запись StarRocks |
+
+Переменные StarRocks можно задать при запуске, например
+`STARROCKS_DATASOURCE_URL='jdbc:mysql://dwh-host:9030/dwh?useSSL=false&serverTimezone=UTC' docker compose -f compose.stand.yaml up -d`.
+
+## Загрузка объектов из StarRocks
+
+Запрос загрузки авто-группы объектов («Справочники → Группы объектов», способ заполнения «Авто») выполняется
+в StarRocks, диалект MySQL. Разрешён один оператор `SELECT` или `WITH ... SELECT`. Обязательные колонки:
+`object_code`, `object_name`. Необязательные: `object_short_name`, `start_date`, `end_date`, `description`.
+
+Пример: `SELECT id AS object_code, name AS object_name FROM department`.
+
+Запросы метрик по-прежнему выполняются в схеме-заглушке `dwh_stub`. Запросы демо-групп `ATM_DN`, `ATM_NCR`,
+`FA`, `IA` читают таблицы `dwh_stub`, которых в StarRocks нет: пока их не переписать под таблицы StarRocks,
+загрузка этих групп завершится ошибкой.
 
 Стенд рассчитан на PostgreSQL из `compose.stand.yaml`. Если подключаете свою базу — нужна версия 16 и
 учётная запись с правом создавать схемы и роли.

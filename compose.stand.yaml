@@ -25,6 +25,11 @@ services:
       MAIN_DATASOURCE_USERNAME: allocation
       MAIN_DATASOURCE_PASSWORD: allocation
       MAIN_LIQUIBASE_CONTEXTS: ${ALLOCATION_DATA:-demo}
+      STARROCKS_DATASOURCE_URL: ${STARROCKS_DATASOURCE_URL:-jdbc:mysql://host.docker.internal:9030/dwh?useSSL=false&allowMultiQueries=true&serverTimezone=UTC}
+      STARROCKS_DATASOURCE_USERNAME: ${STARROCKS_DATASOURCE_USERNAME:-dwh_reporting}
+      STARROCKS_DATASOURCE_PASSWORD: ${STARROCKS_DATASOURCE_PASSWORD:-qweasd123}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "${ALLOCATION_PORT:-8083}:8083"
 

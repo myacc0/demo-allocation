@@ -2,31 +2,26 @@ package uz.kapitalbank.allocation.integration.stub;
 
 import io.jmix.core.Messages;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
-import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 import org.springframework.stereotype.Component;
 import uz.kapitalbank.allocation.integration.DataSourceCatalog;
+import uz.kapitalbank.allocation.integration.JdbcSelect;
 import uz.kapitalbank.allocation.integration.SqlQuery;
 import uz.kapitalbank.allocation.integration.SqlQueryException;
 import uz.kapitalbank.allocation.integration.SqlQueryResult;
-import uz.kapitalbank.allocation.integration.SqlQueryRunner;
+import uz.kapitalbank.allocation.integration.SqlQueryTarget;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
+/**
+ * Runs queries of the {@code dwh_stub} data source in the application database, inside a read-only transaction
+ * that is rolled back.
+ */
 @Component
-public class StubSqlQueryRunner implements SqlQueryRunner {
+public class StubSqlQueryRunner implements SqlQueryTarget {
 
     private static final Pattern COMMENTS_AND_LITERALS = Pattern.compile(
             "--[^\\n]*|/\\*.*?\\*/|'(?:[^']|'')*'|\"(?:[^\"]|\"\")*\"", Pattern.DOTALL);
@@ -45,6 +40,11 @@ public class StubSqlQueryRunner implements SqlQueryRunner {
     }
 
     @Override
+    public String dataSourceCode() {
+        return DataSourceCatalog.DEFAULT_SOURCE;
+    }
+
+    @Override
     public SqlQueryResult run(SqlQuery query) {
         if (!DataSourceCatalog.DEFAULT_SOURCE.equals(query.dataSourceCode())) {
             throw new SqlQueryException(
@@ -57,7 +57,7 @@ public class StubSqlQueryRunner implements SqlQueryRunner {
             connection.setAutoCommit(false);
             connection.setReadOnly(true);
             try {
-                return execute(connection, query);
+                return JdbcSelect.query(new JdbcTemplate(new SingleConnectionDataSource(connection, true)), query);
             } finally {
                 connection.rollback();
                 connection.setReadOnly(readOnly);
@@ -65,32 +65,8 @@ public class StubSqlQueryRunner implements SqlQueryRunner {
             }
         } catch (SQLException | RuntimeException e) {
             throw new SqlQueryException(
-                    messages.formatMessage(StubSqlQueryRunner.class, "executionFailed", rootMessage(e)), e);
+                    messages.formatMessage(StubSqlQueryRunner.class, "executionFailed", JdbcSelect.rootMessage(e)), e);
         }
-    }
-
-    private static SqlQueryResult execute(Connection connection, SqlQuery query) {
-        JdbcTemplate jdbc = new JdbcTemplate(new SingleConnectionDataSource(connection, true));
-        jdbc.setQueryTimeout((int) query.timeout().toSeconds());
-        jdbc.setMaxRows(query.maxRows());
-        List<String> columns = new ArrayList<>();
-        List<Map<String, Object>> rows = new ArrayList<>();
-        new NamedParameterJdbcTemplate(jdbc).query(query.sql(), new MapSqlParameterSource(query.parameters()),
-                (ResultSet rs) -> {
-                    ResultSetMetaData meta = rs.getMetaData();
-                    for (int i = 1; i <= meta.getColumnCount(); i++) {
-                        columns.add(meta.getColumnLabel(i).toLowerCase(Locale.ROOT));
-                    }
-                    while (rs.next()) {
-                        Map<String, Object> row = new LinkedHashMap<>();
-                        for (int i = 1; i <= columns.size(); i++) {
-                            row.put(columns.get(i - 1), rs.getObject(i));
-                        }
-                        rows.add(row);
-                    }
-                    return null;
-                });
-        return new SqlQueryResult(columns, rows, executedSql(query));
     }
 
     private void checkReadOnly(String sql) {
@@ -101,23 +77,5 @@ public class StubSqlQueryRunner implements SqlQueryRunner {
         if (STATEMENT_SEPARATOR.matcher(code).find()) {
             throw new SqlQueryException(messages.getMessage(StubSqlQueryRunner.class, "singleStatement"));
         }
-    }
-
-    private static String executedSql(SqlQuery query) {
-        if (query.parameters().isEmpty()) {
-            return query.sql();
-        }
-        String params = query.parameters().entrySet().stream()
-                .map(e -> "-- :" + e.getKey() + " = " + e.getValue())
-                .collect(Collectors.joining("\n"));
-        return params + "\n" + query.sql();
-    }
-
-    private static String rootMessage(Throwable e) {
-        Throwable root = e;
-        while (root.getCause() != null) {
-            root = root.getCause();
-        }
-        return root.getMessage();
     }
 }

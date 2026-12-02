@@ -18,6 +18,8 @@ public class StubDataSourceCatalog implements DataSourceCatalog {
 
     @Override
     public List<CodeName> dataSources() {
-        return List.of(new CodeName(DEFAULT_SOURCE, messages.getMessage(StubDataSourceCatalog.class, "dataSourceName")));
+        return List.of(
+                new CodeName(DEFAULT_SOURCE, messages.getMessage(StubDataSourceCatalog.class, "dataSourceName")),
+                new CodeName(STARROCKS_SOURCE, messages.getMessage(StubDataSourceCatalog.class, "starrocksSourceName")));
     }
 }

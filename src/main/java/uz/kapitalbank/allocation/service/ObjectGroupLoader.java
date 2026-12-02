@@ -35,7 +35,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- * Synchronizes objects of an automatic group with the rows returned by its load query.
+ * Synchronizes objects of an automatic group with the rows returned by its load query,
+ * which runs in the StarRocks DWH.
  */
 @Service
 public class ObjectGroupLoader {
@@ -105,7 +106,7 @@ public class ObjectGroupLoader {
 
     private ObjectLoadResult sync(ObjectGroup group, String loadSql, Duration timeout, boolean apply) {
         SqlQueryResult result = sqlQueryRunner.run(
-                new SqlQuery(DataSourceCatalog.DEFAULT_SOURCE, loadSql, Map.of(), timeout, 0));
+                new SqlQuery(DataSourceCatalog.STARROCKS_SOURCE, loadSql, Map.of(), timeout, 0));
         requireMandatoryColumns(result);
         LocalDate today = timeSource.now().toLocalDate();
         Map<String, AllocObject> existing = loadGroupObjects(group);
