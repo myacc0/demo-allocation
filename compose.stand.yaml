@@ -4,13 +4,13 @@ services:
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_DB: allocation
-      POSTGRES_USER: allocation
-      POSTGRES_PASSWORD: allocation
+      POSTGRES_DB: ${POSTGRES_DB:-allocation}
+      POSTGRES_USER: ${MAIN_DATASOURCE_USERNAME:-allocation}
+      POSTGRES_PASSWORD: ${MAIN_DATASOURCE_PASSWORD:-allocation}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U allocation -d allocation"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -21,9 +21,9 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      MAIN_DATASOURCE_URL: jdbc:postgresql://postgres:5432/allocation
-      MAIN_DATASOURCE_USERNAME: allocation
-      MAIN_DATASOURCE_PASSWORD: allocation
+      MAIN_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-allocation}
+      MAIN_DATASOURCE_USERNAME: ${MAIN_DATASOURCE_USERNAME:-allocation}
+      MAIN_DATASOURCE_PASSWORD: ${MAIN_DATASOURCE_PASSWORD:-allocation}
       MAIN_LIQUIBASE_CONTEXTS: ${ALLOCATION_DATA:-demo}
       STARROCKS_DATASOURCE_URL: ${STARROCKS_DATASOURCE_URL:-jdbc:mysql://host.docker.internal:9030/dwh?useSSL=false&allowMultiQueries=true&serverTimezone=UTC}
       STARROCKS_DATASOURCE_USERNAME: ${STARROCKS_DATASOURCE_USERNAME:-dwh_reporting}
