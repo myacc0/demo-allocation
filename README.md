@@ -6,6 +6,8 @@
 ## Что нужно
 
 - Docker с Docker Compose.
+- PostgreSQL 16 — внешняя база: стенд контейнер базы не создаёт. Учётной записи нужно право создавать схемы
+  и роли. Параметры подключения задайте в `.env` (см. «Настройки»).
 - Доступ в интернет при сборке: к репозиторию Jmix, Maven Central, `nodejs.org` и реестру npm.
 
 Репозиторий Jmix указан в `build.gradle`. Если сборка должна идти через ваш репозиторий — поправьте блок
@@ -17,7 +19,7 @@
 docker compose -f compose.stand.yaml up --build -d
 ```
 
-Поднимаются два контейнера: база данных и приложение. Первая сборка занимает 5–10 минут, запуск — около
+Поднимается один контейнер — приложение; база данных внешняя. Первая сборка занимает 5–10 минут, запуск — около
 минуты. Затем откройте <http://localhost:8083>. Вход: `admin` / `admin`.
 
 Лог приложения: `docker compose -f compose.stand.yaml logs -f app`.
@@ -54,14 +56,13 @@ ALLOCATION_DATA=demo docker compose -f compose.stand.yaml up --build -d
 Или замените в `.env` значение на `ALLOCATION_DATA=demo`.
 
 Значение учитывается только при первом развёртывании на пустой базе. Уже загруженные демо-данные при запуске
-с `none` не удаляются, а на базу, развёрнутую без них, они не добавятся. Чтобы сменить режим, удалите базу
-(`docker compose -f compose.stand.yaml down -v` — данные будут потеряны) и запустите стенд заново.
+с `none` не удаляются, а на базу, развёрнутую без них, они не добавятся. Чтобы сменить режим, пересоздайте базу
+(данные будут потеряны) и запустите стенд заново.
 
 ## Остановка и сброс
 
 ```bash
-docker compose -f compose.stand.yaml down       # остановить, данные сохранятся
-docker compose -f compose.stand.yaml down -v    # остановить и удалить базу
+docker compose -f compose.stand.yaml down       # остановить приложение; данные во внешней базе сохраняются
 ```
 
 ## Настройки
@@ -71,9 +72,9 @@ docker compose -f compose.stand.yaml down -v    # остановить и уда
 
 | Переменная | Назначение |
 |---|---|
-| `MAIN_DATASOURCE_USERNAME`, `MAIN_DATASOURCE_PASSWORD` | учётная запись базы |
+| `MAIN_DATASOURCE_URL` | адрес PostgreSQL, например `jdbc:postgresql://db-host:5432/allocation` (обязательна) |
+| `MAIN_DATASOURCE_USERNAME`, `MAIN_DATASOURCE_PASSWORD` | учётная запись базы (обязательны) |
 | `ALLOCATION_DATA` | `none` (по умолчанию в `.env`) — без демо-данных, `demo` — с ними |
-| `POSTGRES_DB` | имя базы данных |
 | `STARROCKS_DATASOURCE_URL` | адрес StarRocks (DWH), по умолчанию `jdbc:mysql://host.docker.internal:9030/dwh?...` — StarRocks на машине, где запущен Docker |
 | `STARROCKS_DATASOURCE_USERNAME`, `STARROCKS_DATASOURCE_PASSWORD` | учётная запись StarRocks |
 
@@ -107,8 +108,8 @@ GROUP BY 1
 Демо-группы `ATM_DN`, `ATM_NCR`, `FA`, `IA` и демо-метрики читают таблицы `dwh_stub`, которых в StarRocks нет:
 пока их не переписать под таблицы StarRocks, загрузка и расчёт по ним завершатся ошибкой.
 
-Стенд рассчитан на PostgreSQL из `compose.stand.yaml`. Если подключаете свою базу — нужна версия 16 и
-учётная запись с правом создавать схемы и роли.
+Стенд подключается к внешней базе PostgreSQL: нужна версия 16 и учётная запись с правом создавать схемы и
+роли.
 
 ## Это стенд для ознакомления, не промышленная установка
 
