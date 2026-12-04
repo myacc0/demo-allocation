@@ -36,6 +36,9 @@ import uz.kapitalbank.allocation.entity.SubjectRole;
 import uz.kapitalbank.allocation.entity.SubjectType;
 import uz.kapitalbank.allocation.entity.WeightMode;
 import io.jmix.flowui.component.combobox.JmixComboBox;
+import io.jmix.flowui.component.valuepicker.JmixValuePicker;
+import io.jmix.flowui.DialogWindows;
+import uz.kapitalbank.allocation.view.catalog.OrgStructureSubdivisionListView;
 import io.jmix.core.DataManager;
 import io.jmix.flowui.component.combobox.EntityComboBox;
 import uz.kapitalbank.allocation.entity.ObjectGroup;
@@ -75,6 +78,8 @@ class AllocationViewsUiTest {
 
     @Autowired
     DataManager dataManager;
+    @Autowired
+    DialogWindows dialogWindows;
 
     String suffix;
     ObjectGroup autoGroup;
@@ -192,8 +197,38 @@ class AllocationViewsUiTest {
         SubjectLinkDetailView detailView = UiTestUtils.getCurrentView();
         assertThat(detailView.getEditedEntity().getSubjectCode()).isEqualTo(stored.getSubjectCode());
         assertThat(detailView.getEditedEntity().getSubjectName()).isEqualTo(stored.getSubjectName());
-        assertThat(UiTestUtils.<JmixComboBox<String>>getComponent(detailView, "subjectCodeField").getValue())
-                .isEqualTo(stored.getSubjectCode());
+        JmixValuePicker<String> departmentField = UiTestUtils.getComponent(detailView, "subjectDepartmentField");
+        assertThat(departmentField.isVisible()).isTrue();
+        assertThat(departmentField.getValue()).isEqualTo(stored.getSubjectCode());
+        assertThat(UiTestUtils.<JmixComboBox<String>>getComponent(detailView, "subjectCodeField").isVisible())
+                .isFalse();
+    }
+
+    @Test
+    void subjectDepartmentIsPickedInSubdivisionTree() {
+        View<?> listView = open(SubjectLinkListView.class);
+        UiTestUtils.<JmixButton>getComponent(listView, "createButton").click();
+        SubjectLinkDetailView detailView = UiTestUtils.getCurrentView();
+        detailView.getEditedEntity().setSubjectType(SubjectType.DEPARTMENT);
+
+        JmixValuePicker<String> departmentField = UiTestUtils.getComponent(detailView, "subjectDepartmentField");
+        departmentField.getAction("lookup").actionPerform(departmentField);
+
+        assertThat(dialogWindows.getOpenedDialogWindows().getDialogs())
+                .anyMatch(dialog -> dialog instanceof OrgStructureSubdivisionListView);
+    }
+
+    @Test
+    void groupOwnerIsPickedInSubdivisionTree() {
+        View<?> listView = open(ObjectGroupListView.class);
+        UiTestUtils.<JmixButton>getComponent(listView, "createButton").click();
+        View<?> detailView = UiTestUtils.getCurrentView();
+
+        JmixValuePicker<String> ownerField = UiTestUtils.getComponent(detailView, "ownerDeptCodeField");
+        ownerField.getAction("lookup").actionPerform(ownerField);
+
+        assertThat(dialogWindows.getOpenedDialogWindows().getDialogs())
+                .anyMatch(dialog -> dialog instanceof OrgStructureSubdivisionListView);
     }
 
     @Test

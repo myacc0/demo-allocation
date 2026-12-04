@@ -16,6 +16,8 @@ import io.jmix.core.DataManager;
 import io.jmix.core.Id;
 import io.jmix.core.TimeSource;
 import io.jmix.flowui.component.combobox.JmixComboBox;
+import io.jmix.flowui.component.valuepicker.JmixValuePicker;
+import io.jmix.flowui.kit.action.ActionPerformedEvent;
 import io.jmix.flowui.model.InstanceContainer;
 import io.jmix.flowui.view.EditedEntityContainer;
 import io.jmix.flowui.view.MessageBundle;
@@ -35,6 +37,7 @@ import uz.kapitalbank.allocation.integration.OrgStructureProvider;
 import uz.kapitalbank.allocation.service.DonorControl;
 import uz.kapitalbank.allocation.service.DonorControlService;
 import uz.kapitalbank.allocation.view.FormChecks;
+import uz.kapitalbank.allocation.view.SubdivisionLookup;
 import uz.kapitalbank.allocation.view.main.MainView;
 
 import java.time.LocalDate;
@@ -58,6 +61,8 @@ public class SubjectLinkDetailView extends StandardDetailView<SubjectLink> {
     @ViewComponent
     private JmixComboBox<String> subjectCodeField;
     @ViewComponent
+    private JmixValuePicker<String> subjectDepartmentField;
+    @ViewComponent
     private JmixRadioButtonGroup<LinkLevel> toLevelField;
     @ViewComponent
     private EntityComboBox<AllocObject> toObjectField;
@@ -79,6 +84,8 @@ public class SubjectLinkDetailView extends StandardDetailView<SubjectLink> {
     private TimeSource timeSource;
     @Autowired
     private OrgStructureProvider orgStructureProvider;
+    @Autowired
+    private SubdivisionLookup subdivisionLookup;
 
     private List<CodeName> subjects = List.of();
     private ComboBoxListDataView<String> subjectsView;
@@ -93,6 +100,16 @@ public class SubjectLinkDetailView extends StandardDetailView<SubjectLink> {
         subjectsView = subjectCodeField.setItems(List.copyOf(names.keySet()));
         subjectsView.setSortComparator((left, right) -> names.get(left).compareTo(names.get(right)));
         subjectCodeField.setItemLabelGenerator(code -> names.getOrDefault(code, code));
+        subjectDepartmentField.setFormatter(code -> code == null ? null : names.getOrDefault(code, code));
+    }
+
+    @Subscribe("subjectDepartmentField.lookup")
+    public void onSubjectDepartmentFieldLookup(final ActionPerformedEvent event) {
+        if (subjectDepartmentField.isReadOnly()) {
+            return;
+        }
+        Set<String> codes = subjects.stream().map(CodeName::code).collect(Collectors.toSet());
+        subdivisionLookup.open(this, codes, getEditedEntity()::setSubjectCode);
     }
 
     @Subscribe
@@ -209,6 +226,9 @@ public class SubjectLinkDetailView extends StandardDetailView<SubjectLink> {
         subjects = type == null ? List.of() : orgStructureProvider.subjects(type);
         Set<String> codes = subjects.stream().map(CodeName::code).collect(Collectors.toSet());
         subjectsView.setFilter(codes::contains);
+        boolean department = type == SubjectType.DEPARTMENT;
+        subjectDepartmentField.setVisible(department);
+        subjectCodeField.setVisible(!department);
     }
 
     /** The name with its brackets (position, department) can be longer than the column {@code SUBJECT_NAME}. */

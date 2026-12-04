@@ -29,6 +29,12 @@
             </responsiveSteps>
             <comboBox id="subjectTypeField" property="subjectType"/>
             <comboBox id="subjectCodeField" property="subjectCode"/>
+            <valuePicker id="subjectDepartmentField" property="subjectCode">
+                <actions>
+                    <action id="lookup" icon="ELLIPSIS_DOTS_H"/>
+                    <action id="clear" type="value_clear"/>
+                </actions>
+            </valuePicker>
             <textField id="subjectNameField" property="subjectName" readOnly="true"/>
             <entityComboBox id="roleField" property="role">
                 <actions>

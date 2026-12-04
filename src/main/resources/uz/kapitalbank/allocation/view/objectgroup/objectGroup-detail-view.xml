@@ -42,7 +42,12 @@
             <comboBox id="fillModeField" property="fillMode"/>
             <comboBox id="domainCodeField" property="domainCode" clearButtonVisible="true"/>
             <comboBox id="dataProductCodeField" property="dataProductCode" clearButtonVisible="true"/>
-            <comboBox id="ownerDeptCodeField" property="ownerDeptCode" clearButtonVisible="true"/>
+            <valuePicker id="ownerDeptCodeField" property="ownerDeptCode">
+                <actions>
+                    <action id="lookup" icon="ELLIPSIS_DOTS_H"/>
+                    <action id="clear" type="value_clear"/>
+                </actions>
+            </valuePicker>
             <integerField id="sortOrderField" property="sortOrder"/>
             <datePicker id="startDateField" property="startDate"/>
             <datePicker id="endDateField" property="endDate"/>

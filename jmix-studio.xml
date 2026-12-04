@@ -13,11 +13,6 @@
               </entry>
               <entry key="starrocks">
                 <value>
-                  <DataStoreSettingsV2 />
-                </value>
-              </entry>
-              <entry key="starrocks">
-                <value>
                   <DataStoreSettingsV2>
                     <option name="supportedTypes">
                       <option value="mysql" />

@@ -15,6 +15,8 @@ import io.jmix.core.EntityStates;
 import io.jmix.flowui.Dialogs;
 import io.jmix.flowui.Notifications;
 import io.jmix.flowui.component.combobox.JmixComboBox;
+import io.jmix.flowui.component.valuepicker.JmixValuePicker;
+import io.jmix.flowui.kit.action.ActionPerformedEvent;
 import io.jmix.flowui.view.EditedEntityContainer;
 import io.jmix.flowui.view.MessageBundle;
 import io.jmix.flowui.view.StandardDetailView;
@@ -39,6 +41,7 @@ import uz.kapitalbank.allocation.integration.SqlQueryException;
 import uz.kapitalbank.allocation.integration.UmidaDictionaries;
 import uz.kapitalbank.allocation.service.ObjectGroupLoader;
 import uz.kapitalbank.allocation.view.FormChecks;
+import uz.kapitalbank.allocation.view.SubdivisionLookup;
 import uz.kapitalbank.allocation.view.main.MainView;
 
 import java.util.List;
@@ -58,7 +61,7 @@ public class ObjectGroupDetailView extends StandardDetailView<ObjectGroup> {
     @ViewComponent
     private JmixComboBox<String> dataProductCodeField;
     @ViewComponent
-    private JmixComboBox<String> ownerDeptCodeField;
+    private JmixValuePicker<String> ownerDeptCodeField;
     @ViewComponent
     private JmixComboBox<String> schedulePresetField;
     @ViewComponent
@@ -72,6 +75,8 @@ public class ObjectGroupDetailView extends StandardDetailView<ObjectGroup> {
     private UmidaDictionaries umidaDictionaries;
     @Autowired
     private OrgStructureProvider orgStructureProvider;
+    @Autowired
+    private SubdivisionLookup subdivisionLookup;
     @Autowired
     private ObjectGroupLoader objectGroupLoader;
     @Autowired
@@ -96,12 +101,23 @@ public class ObjectGroupDetailView extends StandardDetailView<ObjectGroup> {
     private EntityPermissions entityPermissions;
 
     private FillMode loadedFillMode;
+    private Map<String, String> departmentNames = Map.of();
 
     @Subscribe
     public void onInit(final InitEvent event) {
         bindCodeNames(domainCodeField, umidaDictionaries.domains());
         bindCodeNames(dataProductCodeField, umidaDictionaries.dataProducts());
-        bindCodeNames(ownerDeptCodeField, orgStructureProvider.subjects(SubjectType.DEPARTMENT));
+        departmentNames = orgStructureProvider.subjects(SubjectType.DEPARTMENT).stream()
+                .collect(Collectors.toMap(CodeName::code, CodeName::name));
+        ownerDeptCodeField.setFormatter(code -> code == null ? null : departmentNames.getOrDefault(code, code));
+    }
+
+    @Subscribe("ownerDeptCodeField.lookup")
+    public void onOwnerDeptCodeFieldLookup(final ActionPerformedEvent event) {
+        if (ownerDeptCodeField.isReadOnly()) {
+            return;
+        }
+        subdivisionLookup.open(this, departmentNames.keySet(), getEditedEntity()::setOwnerDeptCode);
     }
 
     @Subscribe

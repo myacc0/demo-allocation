@@ -9,6 +9,7 @@ import io.jmix.security.role.annotation.SpecificPolicy;
 import io.jmix.securityflowui.role.UiMinimalPolicies;
 import io.jmix.securityflowui.role.annotation.MenuPolicy;
 import io.jmix.securityflowui.role.annotation.ViewPolicy;
+import uz.kapitalbank.allocation.entity.orgstructure.OrgStructureSubdivision;
 import uz.kapitalbank.allocation.entity.AllocModel;
 import uz.kapitalbank.allocation.entity.AllocObject;
 import uz.kapitalbank.allocation.entity.AllocResult;
@@ -56,6 +57,7 @@ public interface AllocViewerRole extends UiMinimalPolicies {
     @EntityPolicy(entityClass = MetricGroup.class, actions = EntityPolicyAction.READ)
     @EntityPolicy(entityClass = Metric.class, actions = EntityPolicyAction.READ)
     @EntityPolicy(entityClass = MetricValue.class, actions = EntityPolicyAction.READ)
+    @EntityPolicy(entityClass = OrgStructureSubdivision.class, actions = EntityPolicyAction.READ)
     @EntityAttributePolicy(entityClass = LinkType.class, attributes = "*", action = EntityAttributePolicyAction.VIEW)
     @EntityAttributePolicy(entityClass = SubjectRole.class, attributes = "*", action = EntityAttributePolicyAction.VIEW)
     @EntityAttributePolicy(entityClass = ObjectGroup.class, attributes = "*", action = EntityAttributePolicyAction.VIEW)
@@ -73,6 +75,7 @@ public interface AllocViewerRole extends UiMinimalPolicies {
     @EntityAttributePolicy(entityClass = MetricGroup.class, attributes = "*", action = EntityAttributePolicyAction.VIEW)
     @EntityAttributePolicy(entityClass = Metric.class, attributes = "*", action = EntityAttributePolicyAction.VIEW)
     @EntityAttributePolicy(entityClass = MetricValue.class, attributes = "*", action = EntityAttributePolicyAction.VIEW)
+    @EntityAttributePolicy(entityClass = OrgStructureSubdivision.class, attributes = "*", action = EntityAttributePolicyAction.VIEW)
     void allocationData();
 
     @ViewPolicy(viewIds = {
@@ -85,7 +88,8 @@ public interface AllocViewerRole extends UiMinimalPolicies {
             "CalcRun.list", "CalcRun.detail",
             "CalcPeriod.list", "MetricValueType.list", "MetricGroup.list", "MetricGroup.detail",
             "Metric.list", "Metric.detail", "MetricValue.list",
-            "AllocModel.list", "AllocModel.detail", "AllocStep.detail", "AllocResult.list", "AllocUnallocated.list"})
+            "AllocModel.list", "AllocModel.detail", "AllocStep.detail", "AllocResult.list", "AllocUnallocated.list",
+            "OrgStructureSubdivision.list"})
     @MenuPolicy(menuIds = {
             "AllocObject.list", "ObjectGroup.list", "SubjectRole.list", "LinkType.list",
             "ObjectLink.list", "SubjectLink.list", "CalcRun.list",
