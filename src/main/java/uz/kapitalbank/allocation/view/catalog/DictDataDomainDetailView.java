@@ -9,7 +9,7 @@ import uz.kapitalbank.allocation.entity.dict.DictDataDomain;
 import uz.kapitalbank.allocation.view.main.MainView;
 
 @Route(value = "dict-data-domains/:id", layout = MainView.class)
-@ViewController(id = "alloc_DictDataDomain.detail")
+@ViewController(id = "DictDataDomain.detail")
 @ViewDescriptor(path = "dict-data-domain-detail-view.xml")
 @EditedEntityContainer("dictDataDomainDc")
 public class DictDataDomainDetailView extends StandardDetailView<DictDataDomain> {

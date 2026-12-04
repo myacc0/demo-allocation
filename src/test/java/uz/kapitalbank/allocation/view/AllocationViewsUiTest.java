@@ -45,6 +45,8 @@ import uz.kapitalbank.allocation.view.allocresult.AllocResultListView;
 import uz.kapitalbank.allocation.view.allocunallocated.AllocUnallocatedListView;
 import uz.kapitalbank.allocation.view.calcperiod.CalcPeriodListView;
 import uz.kapitalbank.allocation.view.calcrun.CalcRunListView;
+import uz.kapitalbank.allocation.view.catalog.DictDataDomainListView;
+import uz.kapitalbank.allocation.view.catalog.DictDataProductListView;
 import uz.kapitalbank.allocation.view.metric.MetricListView;
 import uz.kapitalbank.allocation.view.metricgroup.MetricGroupListView;
 import uz.kapitalbank.allocation.view.metricvalue.MetricValueListView;
@@ -55,6 +57,7 @@ import uz.kapitalbank.allocation.view.linktype.LinkTypeListView;
 import uz.kapitalbank.allocation.view.objectgroup.ObjectGroupListView;
 import uz.kapitalbank.allocation.view.objectlink.ObjectLinkListView;
 import uz.kapitalbank.allocation.view.subjectlink.SubjectLinkListView;
+import uz.kapitalbank.allocation.view.starrockssync.TableSynchronizerListView;
 import uz.kapitalbank.allocation.view.subjectrole.SubjectRoleListView;
 
 import java.time.LocalDate;
@@ -143,7 +146,8 @@ class AllocationViewsUiTest {
 
     @ParameterizedTest
     @ValueSource(classes = {AllocObjectListView.class, ObjectGroupListView.class, ObjectLinkListView.class,
-            SubjectLinkListView.class, SubjectRoleListView.class, MetricGroupListView.class, MetricListView.class, AllocModelListView.class})
+            SubjectLinkListView.class, SubjectRoleListView.class, MetricGroupListView.class, MetricListView.class, AllocModelListView.class,
+            DictDataDomainListView.class, DictDataProductListView.class, TableSynchronizerListView.class})
     void listOpensCreateForm(Class<? extends View<?>> listViewClass) {
         View<?> listView = open(listViewClass);
 

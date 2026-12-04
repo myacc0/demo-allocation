@@ -11,7 +11,7 @@ import uz.kapitalbank.allocation.view.main.MainView;
  * by the fragment's create action and is not shown in the form.
  */
 @Route(value = "dict-data-domain-stewards/:id", layout = MainView.class)
-@ViewController(id = "alloc_DictDataDomainSteward.detail")
+@ViewController(id = "DictDataDomainSteward.detail")
 @ViewDescriptor(path = "dict-data-domain-steward-detail-view.xml")
 @EditedEntityContainer("dictDataDomainStewardDc")
 @DialogMode(width = "40em")

@@ -7,7 +7,7 @@ import uz.kapitalbank.allocation.view.main.MainView;
 
 
 @Route(value = "table-synchronizers", layout = MainView.class)
-@ViewController(id = "alloc_TableSynchronizer.list")
+@ViewController(id = "TableSynchronizer.list")
 @ViewDescriptor(path = "table-synchronizer-list-view.xml")
 @LookupComponent("tableSynchronizersDataGrid")
 @DialogMode(width = "64em")

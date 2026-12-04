@@ -7,7 +7,7 @@ import uz.kapitalbank.allocation.view.main.MainView;
 
 
 @Route(value = "org-structure-employees", layout = MainView.class)
-@ViewController(id = "alloc_OrgStructureEmployee.list")
+@ViewController(id = "OrgStructureEmployee.list")
 @ViewDescriptor(path = "org-structure-employee-list-view.xml")
 @LookupComponent("orgStructureEmployeesDataGrid")
 @DialogMode(width = "64em")

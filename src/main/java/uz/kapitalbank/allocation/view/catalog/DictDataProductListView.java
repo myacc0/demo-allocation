@@ -6,7 +6,7 @@ import uz.kapitalbank.allocation.entity.dict.DictDataProduct;
 import uz.kapitalbank.allocation.view.main.MainView;
 
 @Route(value = "dict-data-products", layout = MainView.class)
-@ViewController(id = "alloc_DictDataProduct.list")
+@ViewController(id = "DictDataProduct.list")
 @ViewDescriptor(path = "dict-data-product-list-view.xml")
 @LookupComponent("dictDataProductsDataGrid")
 @DialogMode(width = "64em")

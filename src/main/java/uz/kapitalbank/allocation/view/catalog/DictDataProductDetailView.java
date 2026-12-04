@@ -9,7 +9,7 @@ import uz.kapitalbank.allocation.entity.dict.DictDataProduct;
 import uz.kapitalbank.allocation.view.main.MainView;
 
 @Route(value = "dict-data-products/:id", layout = MainView.class)
-@ViewController(id = "alloc_DictDataProduct.detail")
+@ViewController(id = "DictDataProduct.detail")
 @ViewDescriptor(path = "dict-data-product-detail-view.xml")
 @EditedEntityContainer("dictDataProductDc")
 public class DictDataProductDetailView extends StandardDetailView<DictDataProduct> {

@@ -7,7 +7,7 @@ import uz.kapitalbank.allocation.view.main.MainView;
 
 
 @Route(value = "dict-data-domains", layout = MainView.class)
-@ViewController(id = "alloc_DictDataDomain.list")
+@ViewController(id = "DictDataDomain.list")
 @ViewDescriptor(path = "dict-data-domain-list-view.xml")
 @LookupComponent("dictDataDomainsDataGrid")
 @DialogMode(width = "64em")

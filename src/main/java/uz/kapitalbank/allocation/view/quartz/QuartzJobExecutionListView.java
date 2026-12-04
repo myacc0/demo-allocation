@@ -9,7 +9,7 @@ import uz.kapitalbank.allocation.entity.quartz.QuartzJobExecution;
 import uz.kapitalbank.allocation.view.main.MainView;
 
 @Route(value = "quartz-job-executions", layout = MainView.class)
-@ViewController(id = "alloc_QuartzJobExecution.list")
+@ViewController(id = "QuartzJobExecution.list")
 @ViewDescriptor(path = "quartz-job-execution-list-view.xml")
 @LookupComponent("quartzJobExecutionsDataGrid")
 public class QuartzJobExecutionListView extends StandardListView<QuartzJobExecution> {

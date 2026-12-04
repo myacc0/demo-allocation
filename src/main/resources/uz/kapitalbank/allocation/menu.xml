@@ -7,19 +7,19 @@
             <item view="ObjectGroup.list" title="msg://uz.kapitalbank.allocation.view.objectgroup/ObjectGroupListView.title"/>
             <item view="SubjectRole.list" title="msg://uz.kapitalbank.allocation.view.subjectrole/SubjectRoleListView.title"/>
             <item view="LinkType.list" title="msg://uz.kapitalbank.allocation.view.linktype/LinkTypeListView.title"/>
-            <item view="alloc_DictDataDomain.list"
+            <item view="DictDataDomain.list"
                   title="msg://uz.kapitalbank.allocation.view.catalog/dictDataDomainListView.title"/>
-            <item view="alloc_DictDataProduct.list"
+            <item view="DictDataProduct.list"
                   title="msg://uz.kapitalbank.allocation.view.catalog/dictDataProductListView.title"/>
-            <item view="alloc_OrgStructureJobTitle.list"
+            <item view="OrgStructureJobTitle.list"
                   title="msg://uz.kapitalbank.allocation.view.catalog/orgStructureJobTitleListView.title"/>
-            <item view="alloc_OrgStructureSubdivision.list"
+            <item view="OrgStructureSubdivision.list"
                   title="msg://uz.kapitalbank.allocation.view.catalog/orgStructureSubdivisionListView.title"/>
-            <item view="alloc_OrgStructureEmployee.list"
+            <item view="OrgStructureEmployee.list"
                   title="msg://uz.kapitalbank.allocation.view.catalog/orgStructureEmployeeListView.title"/>
-            <item view="alloc_OrgStructurePosition.list"
+            <item view="OrgStructurePosition.list"
                   title="msg://uz.kapitalbank.allocation.view.catalog/orgStructurePositionListView.title"/>
-            <item view="alloc_OrgStructureAssignments.list"
+            <item view="OrgStructureAssignments.list"
                   title="msg://uz.kapitalbank.allocation.view.catalog/orgStructureAssignmentsListView.title"/>
         </menu>
         <menu id="allocLinks" title="msg://uz.kapitalbank.allocation/menu.allocLinks.title" opened="true">
@@ -44,9 +44,9 @@
     </menu>
     <menu id="quartz" title="msg://uz.kapitalbank.allocation/menu.quartz.title">
         <item view="quartz_JobModel.list" title="msg://io.jmix.quartzflowui.view.jobs/jobModelListView.menu"/>
-        <item view="alloc_QuartzJobExecution.list"
+        <item view="QuartzJobExecution.list"
               title="msg://uz.kapitalbank.allocation.view.quartz/quartzJobExecutionListView.title"/>
-        <item view="alloc_TableSynchronizer.list"
+        <item view="TableSynchronizer.list"
               title="msg://uz.kapitalbank.allocation.view.starrockssync/tableSynchronizerListView.title"/>
     </menu>
     <menu id="security" title="msg://uz.kapitalbank.allocation/menu.security.title">

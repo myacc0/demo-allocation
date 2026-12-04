@@ -39,7 +39,7 @@ import java.util.Set;
  * adds and deletes rows, and the rows are written back as JSON on save.
  */
 @Route(value = "table-synchronizers/:id", layout = MainView.class)
-@ViewController(id = "alloc_TableSynchronizer.detail")
+@ViewController(id = "TableSynchronizer.detail")
 @ViewDescriptor(path = "table-synchronizer-detail-view.xml")
 @EditedEntityContainer("tableSynchronizerDc")
 public class TableSynchronizerDetailView extends StandardDetailView<TableSynchronizer> {
