@@ -68,7 +68,6 @@
     </changeSet>
 
     <changeSet id="130-2" author="allocation" dbms="postgresql">
-        <validCheckSum>9:dd54aee730e34b45dace6ddfe43124eb</validCheckSum>
         <createView schemaName="alloc" viewName="v_alloc_result" replaceIfExists="true"><![CDATA[
             SELECT r.period_start,
                    r.period_end,
