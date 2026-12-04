@@ -30,9 +30,9 @@
     <layout>
         <hbox id="buttonsPanel" classNames="buttons-panel">
             <startSlot>
-                <button id="createButton" action="dictDataProductsDataGrid.createAction" text="" title="msg:///actions.Create"/>
-                <button id="editButton" action="dictDataProductsDataGrid.editAction" text="" title="msg:///actions.Edit"/>
-                <button id="removeButton" action="dictDataProductsDataGrid.removeAction" text="" title="msg:///actions.Remove"/>
+                <button id="createButton" action="dictDataProductsDataGrid.createAction" text="msg:///actions.Create"/>
+                <button id="editButton" action="dictDataProductsDataGrid.editAction" text="msg:///actions.Edit"/>
+                <button id="removeButton" action="dictDataProductsDataGrid.removeAction" text="msg:///actions.Remove"/>
             </startSlot>
             <endSlot>
                 <simplePagination id="pagination" dataLoader="dictDataProductsDl"/>
