@@ -50,6 +50,9 @@ import java.util.stream.Collectors;
 @EditedEntityContainer("subjectLinkDc")
 public class SubjectLinkDetailView extends StandardDetailView<SubjectLink> {
 
+    /** The length of the column {@code SUBJECT_NAME}. */
+    private static final int SUBJECT_NAME_LENGTH = 256;
+
     @ViewComponent
     private MessageBundle messageBundle;
     @ViewComponent
@@ -187,6 +190,7 @@ public class SubjectLinkDetailView extends StandardDetailView<SubjectLink> {
             case "subjectCode" -> link.setSubjectName(subjects.stream()
                     .filter(subject -> subject.code().equals(link.getSubjectCode()))
                     .map(CodeName::name)
+                    .map(SubjectLinkDetailView::fitSubjectName)
                     .findFirst()
                     .orElse(null));
             case "role" -> {
@@ -205,6 +209,11 @@ public class SubjectLinkDetailView extends StandardDetailView<SubjectLink> {
         subjects = type == null ? List.of() : orgStructureProvider.subjects(type);
         Set<String> codes = subjects.stream().map(CodeName::code).collect(Collectors.toSet());
         subjectsView.setFilter(codes::contains);
+    }
+
+    /** The name with its brackets (position, department) can be longer than the column {@code SUBJECT_NAME}. */
+    private static String fitSubjectName(String name) {
+        return name.length() <= SUBJECT_NAME_LENGTH ? name : name.substring(0, SUBJECT_NAME_LENGTH - 1) + "…";
     }
 
     private boolean isNonAllocating(SubjectRole role) {
