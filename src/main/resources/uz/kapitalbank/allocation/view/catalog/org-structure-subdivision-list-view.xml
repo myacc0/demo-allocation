@@ -29,6 +29,7 @@
                       minHeight="20em"
                       dataContainer="orgStructureSubdivisionsDc"
                       hierarchyProperty="parent"
+                      showOrphans="true"
                       columnReorderingAllowed="true">
             <actions>
             </actions>

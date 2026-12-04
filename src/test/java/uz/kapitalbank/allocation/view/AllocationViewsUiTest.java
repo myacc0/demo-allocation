@@ -2,7 +2,11 @@ package uz.kapitalbank.allocation.view;
 
 import com.vaadin.flow.component.Component;
 import io.jmix.flowui.ViewNavigators;
+import io.jmix.core.querycondition.PropertyCondition;
 import io.jmix.flowui.component.grid.DataGrid;
+import io.jmix.flowui.component.grid.TreeDataGrid;
+import io.jmix.flowui.data.grid.ContainerTreeDataGridItems;
+import io.jmix.flowui.model.HasLoader;
 import io.jmix.flowui.kit.component.button.JmixButton;
 import io.jmix.flowui.testassist.FlowuiTestAssistConfiguration;
 import io.jmix.flowui.testassist.UiTest;
@@ -35,6 +39,7 @@ import uz.kapitalbank.allocation.entity.ObjectLink;
 import uz.kapitalbank.allocation.entity.SubjectRole;
 import uz.kapitalbank.allocation.entity.SubjectType;
 import uz.kapitalbank.allocation.entity.WeightMode;
+import uz.kapitalbank.allocation.entity.orgstructure.OrgStructureSubdivision;
 import io.jmix.flowui.component.combobox.JmixComboBox;
 import io.jmix.flowui.component.valuepicker.JmixValuePicker;
 import io.jmix.flowui.DialogWindows;
@@ -229,6 +234,32 @@ class AllocationViewsUiTest {
 
         assertThat(dialogWindows.getOpenedDialogWindows().getDialogs())
                 .anyMatch(dialog -> dialog instanceof OrgStructureSubdivisionListView);
+    }
+
+    /**
+     * The column filter loads the matching subdivisions without their parents: the tree must still show them.
+     */
+    @Test
+    void filteredSubdivisionIsShownWithoutItsParent() {
+        OrgStructureSubdivision parent = dataManager.create(OrgStructureSubdivision.class);
+        parent.setId("P_" + suffix);
+        parent.setName("PARENT_" + suffix);
+        OrgStructureSubdivision child = dataManager.create(OrgStructureSubdivision.class);
+        child.setId("C_" + suffix);
+        child.setName("CHILD_" + suffix);
+        child.setParent(parent);
+        dataManager.saveWithoutReload(parent, child);
+
+        View<?> listView = open(OrgStructureSubdivisionListView.class);
+        TreeDataGrid<OrgStructureSubdivision> grid =
+                UiTestUtils.getComponent(listView, "orgStructureSubdivisionsDataGrid");
+        ContainerTreeDataGridItems<OrgStructureSubdivision> items =
+                (ContainerTreeDataGridItems<OrgStructureSubdivision>) grid.getItems();
+        var loader = ((HasLoader) items.getContainer()).getLoader();
+        loader.setCondition(PropertyCondition.contains("name", "CHILD_" + suffix));
+        loader.load();
+
+        assertThat(items.getChildren(null).map(OrgStructureSubdivision::getId)).containsExactly(child.getId());
     }
 
     @Test
