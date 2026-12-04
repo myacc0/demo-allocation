@@ -25,7 +25,7 @@ public class StarRocksSqlQueryRunner implements SqlQueryTarget {
     private final DataSource dataSource;
     private final Messages messages;
 
-    public StarRocksSqlQueryRunner(@Qualifier(StarRocksDataSourceConfiguration.DATA_SOURCE) DataSource dataSource,
+    public StarRocksSqlQueryRunner(@Qualifier("starrocksDataSource") DataSource dataSource,
                                    Messages messages) {
         this.dataSource = dataSource;
         this.messages = messages;
