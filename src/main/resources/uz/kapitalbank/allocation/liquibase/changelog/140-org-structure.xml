@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        logicalFilePath="uz/kapitalbank/allocation/liquibase/changelog/140-org-structure.xml">
+
+    <changeSet id="1" author="allocation">
+        <createTable tableName="ALLOC_ORG_STRUCTURE_SUBDIVISIONS">
+            <column name="ID" type="varchar(36)"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_ORG_STRUCTURE_SUBDIVISIONS" nullable="false"/></column>
+            <column name="NAME" type="varchar(300)"/>
+            <column name="PARENT_ID" type="varchar(36)"/>
+            <column name="IS_ACTIVE" type="int" defaultValueNumeric="1"/>
+            <column name="END_DATE" type="date"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="allocation">
+        <createTable tableName="ALLOC_ORG_STRUCTURE_JOBTITLES">
+            <column name="ID" type="varchar(36)"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_ORG_STRUCTURE_JOBTITLES" nullable="false"/></column>
+            <column name="NAME" type="varchar(4000)"/>
+            <column name="IS_ACTIVE" type="int" defaultValueNumeric="1"/>
+            <column name="END_DATE" type="date"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3" author="allocation">
+        <createTable tableName="ALLOC_ORG_STRUCTURE_EMPLOYEES">
+            <column name="ID" type="varchar(36)"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_ORG_STRUCTURE_EMPLOYEES" nullable="false"/></column>
+            <column name="PERSONNEL_NUMBER" type="varchar(100)"/>
+            <column name="FULL_NAME" type="varchar(255)"/>
+            <column name="FULL_NAME_LATIN" type="varchar(255)"/>
+            <column name="AD_ACCOUNT" type="varchar(100)"/>
+            <column name="EMAIL" type="varchar(100)"/>
+            <column name="GENDER" type="varchar(100)"/>
+            <column name="HIRE_DATE" type="date"/>
+            <column name="DISMISSAL_DATE" type="date"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="4" author="allocation">
+        <createTable tableName="ALLOC_ORG_STRUCTURE_POSITIONS">
+            <column name="ID" type="varchar(36)"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_ORG_STRUCTURE_POSITIONS" nullable="false"/></column>
+            <column name="SUBDIVISION_ID" type="varchar(36)"/>
+            <column name="JOBTITLE_ID" type="varchar(36)"/>
+            <column name="LVL" type="varchar(50)"/>
+            <column name="ISHEADOFSUBDIVISION" type="int"/>
+            <column name="STATUS" type="varchar(50)"/>
+            <column name="IS_ACTIVE" type="int" defaultValueNumeric="1"/>
+            <column name="END_DATE" type="date"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="5" author="allocation">
+        <createTable tableName="ALLOC_ORG_STRUCTURE_ASSIGNMENTS">
+            <column name="ID" type="varchar(36)"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_ORG_STRUCTURE_ASSIGNMENTS" nullable="false"/></column>
+            <column name="EMPLOYEE_ID" type="varchar(36)"/>
+            <column name="POSITION_ID" type="varchar(36)"/>
+            <column name="START_DATE" type="date"><constraints nullable="false"/></column>
+            <column name="END_DATE" type="date"/>
+            <column name="END_REASON" type="varchar(1000)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="6" author="allocation">
+        <createIndex indexName="IDX_ALLOC_ORG_STRUCTURE_SUBDIVISION_PARENT" tableName="ALLOC_ORG_STRUCTURE_SUBDIVISIONS"><column name="PARENT_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_ORG_STRUCTURE_POSITION_SUBDIVISION" tableName="ALLOC_ORG_STRUCTURE_POSITIONS"><column name="SUBDIVISION_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_ORG_STRUCTURE_POSITION_JOB_TITLE" tableName="ALLOC_ORG_STRUCTURE_POSITIONS"><column name="JOBTITLE_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_ORG_STRUCTURE_ASSIGNMENTS_EMPLOYEE" tableName="ALLOC_ORG_STRUCTURE_ASSIGNMENTS"><column name="EMPLOYEE_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_ORG_STRUCTURE_ASSIGNMENTS_POSITION" tableName="ALLOC_ORG_STRUCTURE_ASSIGNMENTS"><column name="POSITION_ID"/></createIndex>
+
+        <addForeignKeyConstraint baseTableName="ALLOC_ORG_STRUCTURE_SUBDIVISIONS" baseColumnNames="PARENT_ID" constraintName="FK_ALLOC_ORG_STRUCTURE_SUBDIVISIONS_PARENT_ID" referencedTableName="ALLOC_ORG_STRUCTURE_SUBDIVISIONS" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="ALLOC_ORG_STRUCTURE_POSITIONS" baseColumnNames="SUBDIVISION_ID" constraintName="FK_ALLOC_ORG_STRUCTURE_POSITIONS_SUBDIVISION_ID" referencedTableName="ALLOC_ORG_STRUCTURE_SUBDIVISIONS" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="ALLOC_ORG_STRUCTURE_POSITIONS" baseColumnNames="JOBTITLE_ID" constraintName="FK_ALLOC_ORG_STRUCTURE_POSITIONS_JOBTITLE_ID" referencedTableName="ALLOC_ORG_STRUCTURE_JOBTITLES" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="ALLOC_ORG_STRUCTURE_ASSIGNMENTS" baseColumnNames="EMPLOYEE_ID" constraintName="FK_ALLOC_ORG_STRUCTURE_ASSIGNMENTS_EMPLOYEE_ID" referencedTableName="ALLOC_ORG_STRUCTURE_EMPLOYEES" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="ALLOC_ORG_STRUCTURE_ASSIGNMENTS" baseColumnNames="POSITION_ID" constraintName="FK_ALLOC_ORG_STRUCTURE_ASSIGNMENTS_POSITION_ID" referencedTableName="ALLOC_ORG_STRUCTURE_POSITIONS" referencedColumnNames="ID"/>
+    </changeSet>
+</databaseChangeLog>

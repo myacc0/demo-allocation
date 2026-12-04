@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        logicalFilePath="uz/kapitalbank/allocation/liquibase/changelog/150-data-dict.xml">
+
+    <changeSet id="1" author="allocation">
+        <createTable tableName="ALLOC_DICT_DATA_DOMAIN">
+            <column name="ID" type="int"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_DICT_DATA_DOMAIN" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="PARENT_ID" type="int"/>
+            <column name="CODE" type="varchar(500)"><constraints nullable="false"/></column>
+            <column name="SHORT_NAME" type="varchar(255)"><constraints nullable="false"/></column>
+            <column name="LONG_NAME" type="varchar(1000)"/>
+            <column name="BUSINESS_OWNER_ID" type="varchar(36)"/>
+            <column name="ASSIGN_DATE" type="date"><constraints nullable="false"/></column>
+            <column name="DESCRIPTION" type="varchar(2000)"/>
+            <column name="CREATED_BY" type="varchar(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="varchar(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="allocation">
+        <createTable tableName="ALLOC_DICT_DATA_DOMAIN_STEWARD">
+            <column name="ID" type="int"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_DICT_DATA_DOMAIN_STEWARD" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="DOMAIN_ID" type="int"><constraints nullable="false"/></column>
+            <column name="EMPLOYEE_ID" type="varchar(36)"><constraints nullable="false"/></column>
+            <column name="DATE_BEGIN" type="date"><constraints nullable="false"/></column>
+            <column name="DATE_END" type="date"/>
+            <column name="NOTES" type="varchar(1000)"/>
+            <column name="CREATED_BY" type="varchar(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="varchar(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3" author="allocation">
+        <createTable tableName="ALLOC_DICT_DATA_PRODUCT">
+            <column name="ID" type="int"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_DICT_DATA_PRODUCT" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="PARENT_ID" type="int"/>
+            <column name="CODE" type="varchar(500)"><constraints nullable="false"/></column>
+            <column name="SHORT_NAME" type="varchar(255)"><constraints nullable="false"/></column>
+            <column name="LONG_NAME" type="varchar(1000)"/>
+            <column name="BUSINESS_OWNER_ID" type="varchar(36)"/>
+            <column name="ASSIGN_DATE" type="date"><constraints nullable="false"/></column>
+            <column name="DESCRIPTION" type="varchar(2000)"/>
+            <column name="CREATED_BY" type="varchar(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="varchar(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="4" author="allocation">
+        <createTable tableName="ALLOC_DICT_DATA_PRODUCT_STEWARD">
+            <column name="ID" type="int"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_DICT_DATA_PRODUCT_STEWARD" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="DATA_PRODUCT_ID" type="int"><constraints nullable="false"/></column>
+            <column name="EMPLOYEE_ID" type="varchar(36)"><constraints nullable="false"/></column>
+            <column name="DATE_BEGIN" type="date"><constraints nullable="false"/></column>
+            <column name="DATE_END" type="date"/>
+            <column name="NOTES" type="varchar(1000)"/>
+            <column name="CREATED_BY" type="varchar(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+            <column name="DELETED_BY" type="varchar(255)"/>
+            <column name="DELETED_DATE" type="timestamp with time zone"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="5" author="allocation">
+        <createIndex indexName="IDX_ALLOC_DICT_DATA_DOMAIN_PARENT" tableName="ALLOC_DICT_DATA_DOMAIN"><column name="PARENT_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_DICT_DATA_DOMAIN_BUSINESS_OWNER" tableName="ALLOC_DICT_DATA_DOMAIN"><column name="BUSINESS_OWNER_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_DICT_DATA_DOMAIN_STEWARD_DOMAIN" tableName="ALLOC_DICT_DATA_DOMAIN_STEWARD"><column name="DOMAIN_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_DICT_DATA_DOMAIN_STEWARD_EMPLOYEE" tableName="ALLOC_DICT_DATA_DOMAIN_STEWARD"><column name="EMPLOYEE_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_DICT_DATA_PRODUCT_PARENT" tableName="ALLOC_DICT_DATA_PRODUCT"><column name="PARENT_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_DICT_DATA_PRODUCT_BUSINESS_OWNER" tableName="ALLOC_DICT_DATA_PRODUCT"><column name="BUSINESS_OWNER_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_DICT_DATA_PRODUCT_STEWARD_PRODUCT" tableName="ALLOC_DICT_DATA_PRODUCT_STEWARD"><column name="DATA_PRODUCT_ID"/></createIndex>
+        <createIndex indexName="IDX_ALLOC_DICT_DATA_PRODUCT_STEWARD_EMPLOYEE" tableName="ALLOC_DICT_DATA_PRODUCT_STEWARD"><column name="EMPLOYEE_ID"/></createIndex>
+
+        <!-- Domains and products use soft delete, so the stewards are removed by the application (@OnDeleteInverse), not by the database -->
+        <addForeignKeyConstraint baseTableName="ALLOC_DICT_DATA_DOMAIN" baseColumnNames="PARENT_ID" constraintName="FK_ALLOC_DICT_DATA_DOMAIN_PARENT_ID" referencedTableName="ALLOC_DICT_DATA_DOMAIN" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="ALLOC_DICT_DATA_DOMAIN" baseColumnNames="BUSINESS_OWNER_ID" constraintName="FK_ALLOC_DICT_DATA_DOMAIN_BUSINESS_OWNER_ID" referencedTableName="ALLOC_ORG_STRUCTURE_SUBDIVISIONS" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="ALLOC_DICT_DATA_DOMAIN_STEWARD" baseColumnNames="DOMAIN_ID" constraintName="FK_ALLOC_DICT_DATA_DOMAIN_STEWARD_DOMAIN_ID" referencedTableName="ALLOC_DICT_DATA_DOMAIN" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="ALLOC_DICT_DATA_DOMAIN_STEWARD" baseColumnNames="EMPLOYEE_ID" constraintName="FK_ALLOC_DICT_DATA_DOMAIN_STEWARD_EMPLOYEE_ID" referencedTableName="ALLOC_ORG_STRUCTURE_EMPLOYEES" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="ALLOC_DICT_DATA_PRODUCT" baseColumnNames="PARENT_ID" constraintName="FK_ALLOC_DICT_DATA_PRODUCT_PARENT_ID" referencedTableName="ALLOC_DICT_DATA_PRODUCT" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="ALLOC_DICT_DATA_PRODUCT" baseColumnNames="BUSINESS_OWNER_ID" constraintName="FK_ALLOC_DICT_DATA_PRODUCT_BUSINESS_OWNER_ID" referencedTableName="ALLOC_ORG_STRUCTURE_SUBDIVISIONS" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="ALLOC_DICT_DATA_PRODUCT_STEWARD" baseColumnNames="DATA_PRODUCT_ID" constraintName="FK_ALLOC_DICT_DATA_PRODUCT_STEWARD_DATA_PRODUCT_ID" referencedTableName="ALLOC_DICT_DATA_PRODUCT" referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="ALLOC_DICT_DATA_PRODUCT_STEWARD" baseColumnNames="EMPLOYEE_ID" constraintName="FK_ALLOC_DICT_DATA_PRODUCT_STEWARD_EMPLOYEE_ID" referencedTableName="ALLOC_ORG_STRUCTURE_EMPLOYEES" referencedColumnNames="ID"/>
+    </changeSet>
+</databaseChangeLog>

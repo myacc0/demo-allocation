@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        logicalFilePath="uz/kapitalbank/allocation/liquibase/changelog/160-system.xml">
+
+    <changeSet id="1" author="allocation">
+        <createTable tableName="ALLOC_DATA_SOURCE_REF">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_DATA_SOURCE_REF" nullable="false"/></column>
+            <column name="VERSION" type="int"><constraints nullable="false"/></column>
+            <column name="CODE" type="varchar(100)"><constraints nullable="false"/></column>
+            <column name="NAME" type="varchar(255)"><constraints nullable="false"/></column>
+            <column name="SORT_ORDER" type="int"/>
+            <column name="CREATED_BY" type="varchar(255)"/>
+            <column name="CREATED_DATE" type="timestamp with time zone"/>
+            <column name="LAST_MODIFIED_BY" type="varchar(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="timestamp with time zone"/>
+        </createTable>
+        <addUniqueConstraint tableName="ALLOC_DATA_SOURCE_REF" columnNames="CODE" constraintName="IDX_ALLOC_DATA_SOURCE_REF_UNQ_CODE"/>
+    </changeSet>
+
+    <changeSet id="2" author="allocation" dbms="postgresql">
+        <createTable tableName="ALLOC_TABLE_SYNCHRONIZER">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_TABLE_SYNCHRONIZER" nullable="false"/></column>
+            <column name="DIRECTION" type="varchar(200)"><constraints nullable="false"/></column>
+            <column name="TARGET_TABLE_NAME" type="varchar(255)"><constraints nullable="false"/></column>
+            <column name="SOURCE_TABLE_NAME" type="varchar(255)"><constraints nullable="false"/></column>
+            <column name="BATCH_SIZE" type="int"><constraints nullable="false"/></column>
+            <column name="TABLE_COL_CONFIG" type="jsonb"><constraints nullable="false"/></column>
+            <column name="CREATED_AT" type="timestamp"><constraints nullable="false"/></column>
+            <column name="UPDATED_AT" type="timestamp"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3" author="allocation">
+        <createTable tableName="ALLOC_QUARTZ_JOB_EXECUTION">
+            <column name="ID" type="${uuid.type}"><constraints primaryKey="true" primaryKeyName="PK_ALLOC_QUARTZ_JOB_EXECUTION" nullable="false"/></column>
+            <column name="JOB_NAME" type="varchar(255)"><constraints nullable="false"/></column>
+            <column name="JOB_GROUP" type="varchar(255)"><constraints nullable="false"/></column>
+            <column name="JOB_CLASS" type="varchar(500)"/>
+            <column name="TRIGGER_NAME" type="varchar(255)"/>
+            <column name="TRIGGER_GROUP" type="varchar(255)"/>
+            <column name="FIRE_INSTANCE_ID" type="varchar(100)"/>
+            <column name="STARTED_AT" type="timestamp"><constraints nullable="false"/></column>
+            <column name="FINISHED_AT" type="timestamp"><constraints nullable="false"/></column>
+            <column name="DURATION_MS" type="bigint"/>
+            <column name="STATUS" type="varchar(20)"><constraints nullable="false"/></column>
+            <column name="JOB_PARAMS" type="text"/>
+            <column name="ERROR_MESSAGE" type="text"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

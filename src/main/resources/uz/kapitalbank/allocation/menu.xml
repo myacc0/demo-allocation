@@ -7,6 +7,20 @@
             <item view="ObjectGroup.list" title="msg://uz.kapitalbank.allocation.view.objectgroup/ObjectGroupListView.title"/>
             <item view="SubjectRole.list" title="msg://uz.kapitalbank.allocation.view.subjectrole/SubjectRoleListView.title"/>
             <item view="LinkType.list" title="msg://uz.kapitalbank.allocation.view.linktype/LinkTypeListView.title"/>
+            <item view="alloc_DictDataDomain.list"
+                  title="msg://uz.kapitalbank.allocation.view.catalog/dictDataDomainListView.title"/>
+            <item view="alloc_DictDataProduct.list"
+                  title="msg://uz.kapitalbank.allocation.view.catalog/dictDataProductListView.title"/>
+            <item view="alloc_OrgStructureJobTitle.list"
+                  title="msg://uz.kapitalbank.allocation.view.catalog/orgStructureJobTitleListView.title"/>
+            <item view="alloc_OrgStructureSubdivision.list"
+                  title="msg://uz.kapitalbank.allocation.view.catalog/orgStructureSubdivisionListView.title"/>
+            <item view="alloc_OrgStructureEmployee.list"
+                  title="msg://uz.kapitalbank.allocation.view.catalog/orgStructureEmployeeListView.title"/>
+            <item view="alloc_OrgStructurePosition.list"
+                  title="msg://uz.kapitalbank.allocation.view.catalog/orgStructurePositionListView.title"/>
+            <item view="alloc_OrgStructureAssignments.list"
+                  title="msg://uz.kapitalbank.allocation.view.catalog/orgStructureAssignmentsListView.title"/>
         </menu>
         <menu id="allocLinks" title="msg://uz.kapitalbank.allocation/menu.allocLinks.title" opened="true">
             <item view="ObjectLink.list" title="msg://uz.kapitalbank.allocation.view.objectlink/ObjectLinkListView.title"/>
@@ -27,6 +41,29 @@
 
     <menu id="application" title="msg://uz.kapitalbank.allocation/menu.application.title">
         <item view="User.list" title="msg://uz.kapitalbank.allocation.view.user/UserListView.title"/>
+    </menu>
+    <menu id="quartz" title="msg://uz.kapitalbank.allocation/menu.quartz.title">
+        <item view="quartz_JobModel.list" title="msg://io.jmix.quartzflowui.view.jobs/jobModelListView.menu"/>
+        <item view="alloc_QuartzJobExecution.list"
+              title="msg://uz.kapitalbank.allocation.view.quartz/quartzJobExecutionListView.title"/>
+        <item view="alloc_TableSynchronizer.list"
+              title="msg://uz.kapitalbank.allocation.view.starrockssync/tableSynchronizerListView.title"/>
+    </menu>
+    <menu id="security" title="msg://uz.kapitalbank.allocation/menu.security.title">
+        <item view="sec_ResourceRoleModel.list"
+              title="msg://io.jmix.securityflowui.view.resourcerole/resourceRoleModelListView.menu"/>
+        <item view="sec_RowLevelRoleModel.list"
+              title="msg://io.jmix.securityflowui.view.rowlevelrole/rowLevelRoleModelListView.menu"/>
+    </menu>
+    <menu id="audit" title="msg://uz.kapitalbank.allocation/menu.audit.title">
+        <item view="entityLog.view" title="msg://io.jmix.auditflowui.view.entitylog/entityLogView.menu"/>
+        <item view="userSession.view" title="msg://io.jmix.auditflowui.view.entitylog/UserSessionsView.menu"/>
+    </menu>
+    <menu id="datatools" title="msg://uz.kapitalbank.allocation/menu.datatools.title">
+        <item view="datatl_entityInspectorListView"
+              title="msg://io.jmix.datatoolsflowui.view.entityinspector/listTitle"/>
+        <item view="datatl_dataModelListView"
+              title="msg://io.jmix.datatoolsflowui.view.datamodel/entityModelListView.title"/>
     </menu>
 
 </menu-config>
