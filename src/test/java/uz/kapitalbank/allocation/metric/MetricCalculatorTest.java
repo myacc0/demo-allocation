@@ -66,6 +66,7 @@ class MetricCalculatorTest {
     SqlQueryRunner sqlQueryRunner;
 
     String suffix;
+    MetricGroup metricGroup;
     ObjectGroup folder;
     Metric total;
     Metric part;
@@ -74,6 +75,7 @@ class MetricCalculatorTest {
     void setUp() {
         worker.processQueue();
         suffix = String.valueOf(System.nanoTime());
+        metricGroup = saveMetricGroup();
         folder = saveGroup("F", null, FillMode.FOLDER);
         ObjectGroup first = saveGroup("G1", folder, FillMode.MANUAL);
         ObjectGroup second = saveGroup("G2", folder, FillMode.MANUAL);
@@ -206,7 +208,7 @@ class MetricCalculatorTest {
         Metric metric = dataManager.create(Metric.class);
         metric.setMetricCode(code);
         metric.setMetricName(code);
-        metric.setMetricGroup(dataManager.load(MetricGroup.class).all().list().getFirst());
+        metric.setMetricGroup(metricGroup);
         metric.setValueType(byCode(MetricValueType.class, "COUNT"));
         metric.setCalcPeriod(byCode(CalcPeriod.class, "MONTH"));
         metric.setGrain(MetricGrain.OBJECT);
@@ -219,6 +221,13 @@ class MetricCalculatorTest {
 
     private <T> T byCode(Class<T> entityClass, String code) {
         return dataManager.load(entityClass).query("e.code = :code").parameter("code", code).one();
+    }
+
+    private MetricGroup saveMetricGroup() {
+        MetricGroup group = dataManager.create(MetricGroup.class);
+        group.setGroupCode("MG_" + suffix);
+        group.setGroupName("MG");
+        return dataManager.save(group);
     }
 
     private ObjectGroup saveGroup(String code, ObjectGroup parent, FillMode fillMode) {

@@ -94,7 +94,6 @@
             JOIN alloc.alloc_object tobj    ON tobj.id = r.to_object_id
             JOIN alloc.object_group tg      ON tg.id = tobj.group_id
         ]]></createView>
-        <sql>GRANT SELECT ON alloc.v_alloc_result TO alloc_dwh_reader</sql>
     </changeSet>
 
     <changeSet id="130-3" author="allocation" dbms="postgresql">

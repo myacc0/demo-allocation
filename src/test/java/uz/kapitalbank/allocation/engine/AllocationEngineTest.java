@@ -84,6 +84,7 @@ class AllocationEngineTest {
     AllocObject firstAtm;
     AllocObject mobile;
     AllocObject other;
+    MetricGroup metricGroup;
     Metric amortization;
     Metric payroll;
     Metric byProduct;
@@ -93,6 +94,7 @@ class AllocationEngineTest {
     void setUp() {
         worker.processQueue();
         suffix = String.valueOf(System.nanoTime());
+        metricGroup = saveMetricGroup();
         assets = saveGroup("ASSETS");
         atms = saveGroup("ATMS");
         products = saveGroup("PRODUCTS");
@@ -406,7 +408,7 @@ class AllocationEngineTest {
         Metric metric = dataManager.create(Metric.class);
         metric.setMetricCode(code + "_" + suffix);
         metric.setMetricName(code);
-        metric.setMetricGroup(dataManager.load(MetricGroup.class).all().list().getFirst());
+        metric.setMetricGroup(metricGroup);
         metric.setValueType(byCode(MetricValueType.class, "AMOUNT"));
         metric.setCalcPeriod(byCode(CalcPeriod.class, "MONTH"));
         metric.setGrain(grain);
@@ -420,6 +422,14 @@ class AllocationEngineTest {
 
     private <T> T byCode(Class<T> entityClass, String code) {
         return dataManager.load(entityClass).query("e.code = :code").parameter("code", code).one();
+    }
+
+    private MetricGroup saveMetricGroup() {
+        MetricGroup group = dataManager.create(MetricGroup.class);
+        group.setGroupCode("MG_" + suffix);
+        group.setGroupName("MG");
+        group.setStartDate(START);
+        return dataManager.save(group);
     }
 
     private ObjectGroup saveGroup(String code) {

@@ -34,18 +34,4 @@
         ]]></createView>
     </changeSet>
 
-    <changeSet id="110-2" author="allocation" dbms="postgresql">
-        <sql splitStatements="false"><![CDATA[
-            DO $$
-            BEGIN
-                IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'alloc_dwh_reader') THEN
-                    CREATE ROLE alloc_dwh_reader NOLOGIN;
-                END IF;
-            END
-            $$;
-        ]]></sql>
-        <sql>GRANT USAGE ON SCHEMA alloc TO alloc_dwh_reader</sql>
-        <sql>GRANT SELECT ON alloc.v_alloc_result TO alloc_dwh_reader</sql>
-    </changeSet>
-
 </databaseChangeLog>
